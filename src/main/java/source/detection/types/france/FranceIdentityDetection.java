@@ -7,7 +7,7 @@ import org.opencv.imgproc.Imgproc;
 import org.opencv.objdetect.CascadeClassifier;
 
 import source.detection.Detection;
-import source.utlities.ScanManager;
+import source.utilities.ScanManager;
 
 import java.awt.*;
 import java.io.File;
