@@ -1,4 +1,4 @@
-package source.utlities;
+package source.utilities;
 
 public class Scan {
 

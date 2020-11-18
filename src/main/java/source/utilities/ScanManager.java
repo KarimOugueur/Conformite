@@ -1,4 +1,4 @@
-package source.utlities;
+package source.utilities;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
