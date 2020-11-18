@@ -2,8 +2,8 @@ package source.detection;
 
 import org.json.JSONObject;
 
-import source.utlities.Scan;
-import source.utlities.ScanManager;
+import source.utilities.Scan;
+import source.utilities.ScanManager;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
