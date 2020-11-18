@@ -7,13 +7,12 @@ import org.opencv.imgproc.Imgproc;
 import org.opencv.objdetect.CascadeClassifier;
 
 import source.detection.Detection;
-import source.interfaces.detection.IDetection;
-import source.utlities.uploader.Uploader;
+import source.utlities.ScanManager;
 
 import java.awt.*;
 import java.io.File;
 
-public class FranceIdentityDetection extends Detection implements IDetection {
+public class FranceIdentityDetection extends Detection {
 
 	public FranceIdentityDetection() {
 		super();
@@ -31,11 +30,11 @@ public class FranceIdentityDetection extends Detection implements IDetection {
 		if (this.getUploaded() != null) {
 
 			nu.pattern.OpenCV.loadLocally();
-			Mat src = Imgcodecs.imread(Uploader.path + this.getUploaded().getPath());
+			Mat src = Imgcodecs.imread(ScanManager.path + this.getUploaded().getPath());
 
 			// Indique la cascade de Haar à utiliser pour reconnaître le visage sur la photo
 			// d'identité.
-			CascadeClassifier classifier = new CascadeClassifier(Uploader.path + "lbpcascade_frontalface.xml");
+			CascadeClassifier classifier = new CascadeClassifier(ScanManager.path + "lbpcascade_frontalface.xml");
 
 			MatOfRect faceDetections = new MatOfRect();
 			classifier.detectMultiScale(src, faceDetections);
@@ -60,7 +59,7 @@ public class FranceIdentityDetection extends Detection implements IDetection {
 					size = rect.width * rect.height;
 				}
 
-				// Affiche un cadre rouge autour du visage détecté.
+				// Trace un cadre rouge autour du visage détecté.
 				Imgproc.rectangle(src, new Point(rect.x, rect.y), new Point(rect.x + rect.width, rect.y + rect.height),
 						new Scalar(0, 0, 255), 3);
 
@@ -111,8 +110,8 @@ public class FranceIdentityDetection extends Detection implements IDetection {
 			// Créer le fichier de rendu.
 			String facePath = this.getUploaded().getPath() + "-faces" + "." + this.getUploaded().getType();
 			this.getResponse().put("resultPath", facePath);
-			Imgcodecs.imwrite(Uploader.path + facePath, src);
-			Uploader.delete(this.getUploaded().getPath());
+			Imgcodecs.imwrite(ScanManager.path + facePath, src);
+			ScanManager.delete(this.getUploaded().getPath());
 
 			System.out.println(width * height); // Affiche la taille de la carte scannée.
 			System.out.println(pixels); // Affiche le nombre de pixel dans le cadre rouge.

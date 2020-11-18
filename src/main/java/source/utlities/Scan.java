@@ -1,16 +1,17 @@
-package source.utlities.uploader;
+package source.utlities;
 
-public class Uploaded {
+public class Scan {
 
 	private String path;
 	private int size;
 	private String type;
 	private String name;
 
-	public Uploaded() {
+	public Scan() {
+
 	}
 
-	public Uploaded(String path, int size, String type) {
+	public Scan(String path, int size, String type) {
 		this.path = path;
 		this.size = size;
 		this.type = type;
@@ -47,4 +48,5 @@ public class Uploaded {
 	public void setType(String type) {
 		this.type = type;
 	}
+
 }
