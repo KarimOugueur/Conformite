@@ -24,6 +24,9 @@ public class Window extends JFrame{
         JMenu menu;
         JMenuItem menuItem;
 
+        //Create the windowmanager
+        WindowManager WindowM = new WindowManager(this);
+        
         //Create the menu bar.
         menuBar = new JMenuBar();
 
@@ -38,7 +41,7 @@ public class Window extends JFrame{
         menuItem.setName("Close");
         menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_1, InputEvent.ALT_DOWN_MASK));
         menuItem.getAccessibleContext().setAccessibleDescription("Allow you to close the window");
-        menuItem.addActionListener(new Close(this));
+        menuItem.addActionListener(WindowM);
         menu.add(menuItem);
 
         //Build second menu in the menu bar.
@@ -53,16 +56,30 @@ public class Window extends JFrame{
         menuItem.setName("Open");
         menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_2, InputEvent.ALT_DOWN_MASK));
         menuItem.getAccessibleContext().setAccessibleDescription("Allow you to select and open a file");
-        menuItem.addActionListener(new Open(this));
+        menuItem.addActionListener(WindowM);
         menu.add(menuItem);
 
         //a group of JMenuItems
-        menuItem = new JMenuItem("Analyse", KeyEvent.VK_T);
-        menuItem.setName("Analyse");
+        menuItem = new JMenuItem("Analyse complète", KeyEvent.VK_T);
+        menuItem.setName(AnalyseType.COMPLETE.toString());
         menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_3, InputEvent.ALT_DOWN_MASK));
-        menuItem.getAccessibleContext().setAccessibleDescription("Start the analyse of the picture");
-        menuItem.addActionListener(new Analyse(this));
+        menuItem.getAccessibleContext().setAccessibleDescription("Démarre une analyse complète");
+        menuItem.addActionListener(WindowM);
         menu.add(menuItem);
+        
+        menuItem = new JMenuItem("Analyse avec masque",KeyEvent.VK_T);
+        menuItem.setName(AnalyseType.MASK.toString());
+        menuItem.getAccessibleContext().setAccessibleDescription("Démarre une analyse de type masque");
+        menuItem.addActionListener(WindowM);
+        menu.add(menuItem);
+        
+        
+        menuItem = new JMenuItem("Analyse des guilloches",KeyEvent.VK_T);
+        menuItem.setName(AnalyseType.GUILLOCHE.toString());
+        menuItem.getAccessibleContext().setAccessibleDescription("Démarre une analyse de type guilloche");
+        menuItem.addActionListener(WindowM);
+        menu.add(menuItem);
+        
         return menuBar;
     }
 }

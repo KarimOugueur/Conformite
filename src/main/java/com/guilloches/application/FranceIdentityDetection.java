@@ -23,7 +23,7 @@ public class FranceIdentityDetection extends Detection {
 	}
 
 	@Override
-	public void execution() {
+	public void execution( ) {
 
 		super.execution();
 
@@ -45,7 +45,7 @@ public class FranceIdentityDetection extends Detection {
 			// Coin inférieur droit du visage.
 			int endX = 0;
 			int endY = 0;
-
+			
 			int size = 0;
 
 			// Récupère le plus grand visage détecté par la cascade de Haar.

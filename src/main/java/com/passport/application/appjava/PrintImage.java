@@ -14,6 +14,7 @@ public class PrintImage {
     public static JLabel run(String filePath) {
         JLabel frame = new JLabel();
        try {
+    	   
            Mat image = Imgcodecs.imread(filePath);
            return Tool.getJLabel(frame, image);
        }
@@ -23,5 +24,5 @@ public class PrintImage {
        }
        
        return frame;
-    }
+    } 
 }
