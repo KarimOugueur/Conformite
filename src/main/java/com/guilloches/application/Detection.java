@@ -1,14 +1,15 @@
-package com.guillouches.application;
+package com.guilloches.application;
 
-import java.awt.Color;
+import org.json.JSONObject;
+
+import com.utilities.Scan;
+import com.utilities.ScanManager;
+
+import javax.imageio.ImageIO;
+import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-
-import javax.imageio.ImageIO;
-import org.json.*;
-import com.utilities.Scan;
-import com.utilities.ScanManager;
 
 public abstract class Detection {
 
@@ -67,7 +68,7 @@ public abstract class Detection {
 		this.response.put("resultPath", this.scan.getPath());
 	}
 
-	public Scan getUploaded() {
+	public Scan getScan() {
 		return scan;
 	}
 

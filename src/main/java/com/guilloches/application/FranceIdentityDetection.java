@@ -1,12 +1,13 @@
-package com.guillouches.application;
+package com.guilloches.application;
 
 import org.opencv.core.*;
+
 import org.opencv.core.Point;
 import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 import org.opencv.objdetect.CascadeClassifier;
 
-import com.utilities.ScanManager;
+import com.utilities.*;
 
 import java.awt.*;
 import java.io.File;
@@ -26,10 +27,10 @@ public class FranceIdentityDetection extends Detection {
 
 		super.execution();
 
-		if (this.getUploaded() != null) {
+		if (this.getScan() != null) {
 
 			nu.pattern.OpenCV.loadLocally();
-			Mat src = Imgcodecs.imread(ScanManager.path + this.getUploaded().getPath());
+			Mat src = Imgcodecs.imread(ScanManager.path + this.getScan().getPath());
 
 			// Indique la cascade de Haar à utiliser pour reconnaître le visage sur la photo
 			// d'identité.
@@ -58,7 +59,7 @@ public class FranceIdentityDetection extends Detection {
 					size = rect.width * rect.height;
 				}
 
-				// Trace un cadre rouge autour du visage détecté.
+				// Affiche un cadre rouge autour du visage détecté.
 				Imgproc.rectangle(src, new Point(rect.x, rect.y), new Point(rect.x + rect.width, rect.y + rect.height),
 						new Scalar(0, 0, 255), 3);
 
@@ -107,14 +108,10 @@ public class FranceIdentityDetection extends Detection {
 			}
 
 			// Créer le fichier de rendu.
-			String facePath = this.getUploaded().getPath() + "-faces" + "." + this.getUploaded().getType();
+			String facePath = this.getScan().getPath() + "-faces" + "." + this.getScan().getType();
 			this.getResponse().put("resultPath", facePath);
 			Imgcodecs.imwrite(ScanManager.path + facePath, src);
-			ScanManager.delete(this.getUploaded().getPath());
-
-			System.out.println(width * height); // Affiche la taille de la carte scannée.
-			System.out.println(pixels); // Affiche le nombre de pixel dans le cadre rouge.
-			System.out.println(colors); // Affiche le nombre de pixel de la bonne couleur.
+			ScanManager.delete(this.getScan().getPath());
 
 			// Détermine si les guilloches sont valables ou non.
 			this.setResult((colors > (pixels * 0.15)) && (colors < (pixels * 0.40)));

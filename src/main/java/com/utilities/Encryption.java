@@ -11,7 +11,6 @@ import org.bouncycastle.util.encoders.Hex;
 import java.util.Random;
 import java.util.UUID;
 
-
 public class Encryption {
 
     public static String encryptPassword(String password, String passwordHash) {
