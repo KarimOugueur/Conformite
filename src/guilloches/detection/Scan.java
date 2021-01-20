@@ -1,4 +1,4 @@
-package source.utilities;
+package guilloches.detection;
 
 public class Scan {
 
@@ -8,7 +8,6 @@ public class Scan {
 	private String name;
 
 	public Scan() {
-
 	}
 
 	public Scan(String path, int size, String type) {
@@ -48,5 +47,4 @@ public class Scan {
 	public void setType(String type) {
 		this.type = type;
 	}
-
 }
