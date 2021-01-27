@@ -1,5 +1,7 @@
 package com.passport.application.appjava;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.opencv.core.CvType;
 import org.opencv.core.Mat;
 import org.opencv.core.MatOfByte;
@@ -11,36 +13,51 @@ import javax.swing.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.io.IOException;
+import java.text.ParseException;
+import java.util.List;
 
 public class Tool {
-	
-    private Tool() {}
 
-    static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
-        BufferedImage bufImage = matToBufferedImage(mask);
-        frame.setIcon(new ImageIcon(bufImage));
-        frame.setName("Image");
-        return frame;
-    }
+	private Tool() {
+	}
 
-    static BufferedImage matToBufferedImage(Mat matrix)throws IOException {
-        MatOfByte mob=new MatOfByte();
-        Imgcodecs.imencode(".bmp", matrix, mob);
-        return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
-    }
+	static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
+		BufferedImage bufImage = matToBufferedImage(mask);
+		frame.setIcon(new ImageIcon(bufImage));
+		frame.setName("Image");
+		return frame;
+	}
 
-    static Mat bufferedImageToMat(BufferedImage image) throws IOException {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        ImageIO.write(image, "bmp", byteArrayOutputStream);
-        byteArrayOutputStream.flush();
-        return Imgcodecs.imdecode(new MatOfByte(byteArrayOutputStream.toByteArray()), Imgcodecs.IMREAD_UNCHANGED);
-    }
+	static BufferedImage matToBufferedImage(Mat matrix) throws IOException {
+		MatOfByte mob = new MatOfByte();
+		Imgcodecs.imencode(".bmp", matrix, mob);
+		return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
+	}
 
-    static Mat convertMat(Mat src)
-    {
-        Mat out = new Mat(src.rows(),src.cols(), CvType.CV_8UC1);
-        Imgproc.cvtColor(src,out,Imgproc.COLOR_RGB2GRAY);
-        return out;
-    }
+	static Mat bufferedImageToMat(BufferedImage image) throws IOException {
+		ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+		ImageIO.write(image, "bmp", byteArrayOutputStream);
+		byteArrayOutputStream.flush();
+		return Imgcodecs.imdecode(new MatOfByte(byteArrayOutputStream.toByteArray()), Imgcodecs.IMREAD_UNCHANGED);
+	}
+
+	static Mat convertMat(Mat src) {
+		Mat out = new Mat(src.rows(), src.cols(), CvType.CV_8UC1);
+		Imgproc.cvtColor(src, out, Imgproc.COLOR_RGB2GRAY);
+		return out;
+	}
+
+	static List<Block> readFile(String nameFile) {
+
+		JSONObject obj = new JSONObject("./Mask/Carte.json");
+		String ca = obj.getJSONObject("carte").getString("ca");
+
+		System.out.println(ca);
+		return null;
+
+	}
 }
