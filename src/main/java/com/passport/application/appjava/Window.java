@@ -6,7 +6,7 @@ import javax.swing.*;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 
-public class Window extends JFrame{
+public class Window extends JFrame {
 
     public Window() {
         this.setTitle("Main window");
@@ -17,16 +17,16 @@ public class Window extends JFrame{
         this.setVisible(true);
     }
 
-    public JMenuBar menu()
-    {
-        System.loadLibrary(Core.NATIVE_LIBRARY_NAME );
+    public JMenuBar menu() {
+
+        nu.pattern.OpenCV.loadLocally();
         JMenuBar menuBar;
         JMenu menu;
         JMenuItem menuItem;
 
         //Create the windowmanager
         WindowManager WindowM = new WindowManager(this);
-        
+
         //Create the menu bar.
         menuBar = new JMenuBar();
 
@@ -50,7 +50,7 @@ public class Window extends JFrame{
         menu.getAccessibleContext().setAccessibleDescription("Control the content");
         menuBar.add(menu);
 
-        
+
         //a group of JMenuItems
         menuItem = new JMenuItem("Open", KeyEvent.VK_T);
         menuItem.setName("Open");
@@ -66,20 +66,20 @@ public class Window extends JFrame{
         menuItem.getAccessibleContext().setAccessibleDescription("Démarre une analyse complète");
         menuItem.addActionListener(WindowM);
         menu.add(menuItem);
-        
-        menuItem = new JMenuItem("Analyse avec masque",KeyEvent.VK_T);
+
+        menuItem = new JMenuItem("Analyse avec masque", KeyEvent.VK_T);
         menuItem.setName(AnalyseType.MASK.toString());
         menuItem.getAccessibleContext().setAccessibleDescription("Démarre une analyse de type masque");
         menuItem.addActionListener(WindowM);
         menu.add(menuItem);
-        
-        
-        menuItem = new JMenuItem("Analyse des guilloches",KeyEvent.VK_T);
+
+
+        menuItem = new JMenuItem("Analyse des guilloches", KeyEvent.VK_T);
         menuItem.setName(AnalyseType.GUILLOCHE.toString());
         menuItem.getAccessibleContext().setAccessibleDescription("Démarre une analyse de type guilloche");
         menuItem.addActionListener(WindowM);
         menu.add(menuItem);
-        
+
         return menuBar;
     }
 }
