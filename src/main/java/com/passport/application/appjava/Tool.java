@@ -11,12 +11,7 @@ import org.opencv.imgproc.Imgproc;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.text.ParseException;
 import java.util.List;
 
@@ -53,10 +48,23 @@ public class Tool {
 
 	static List<Block> readFile(String nameFile) {
 
-		JSONObject obj = new JSONObject("./Mask/Carte.json");
-		String ca = obj.getJSONObject("carte").getString("ca");
+		File file = new File("mask/card.json");
+		String contenu;
+		try {
+			BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+			StringBuilder sb = new StringBuilder();
+			while ((contenu = reader.readLine()) != null)
+				sb.append(contenu);
 
-		System.out.println(ca);
+			contenu = sb.toString();
+			System.out.println(contenu);
+			JSONObject json = new JSONObject(contenu);
+
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 		return null;
 
 	}
