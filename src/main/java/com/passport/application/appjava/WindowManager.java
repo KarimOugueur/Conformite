@@ -3,7 +3,10 @@ package com.passport.application.appjava;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -12,6 +15,7 @@ import java.util.logging.Logger;
  */
 public class WindowManager implements ActionListener {
 	private final JFileChooser fileChooser;
+	private final List<String> fileTypeFilterList = new ArrayList();
 	private final JFrame window;
 	private Analyse an;
 
@@ -22,8 +26,12 @@ public class WindowManager implements ActionListener {
 		fileChooser.setName("OpenChooser");
 		FileTypeFilter filterPng = new FileTypeFilter(".png", "png File");
 		FileTypeFilter filterJpeg = new FileTypeFilter(".jpeg", "jpeg File");
+		FileTypeFilter filterJpg = new FileTypeFilter(".jpg", "jpg File");
 		fileChooser.addChoosableFileFilter(filterPng);
 		fileChooser.addChoosableFileFilter(filterJpeg);
+		fileTypeFilterList.add(filterJpeg.getExtension());
+		fileTypeFilterList.add(filterPng.getExtension());
+		fileTypeFilterList.add(filterJpg.getExtension());
 
 		// declaration des classes utiles
 		this.window = window;
@@ -70,6 +78,20 @@ public class WindowManager implements ActionListener {
 	private void OpenDocument() {
 		if (fileChooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
 			String selectedFile = fileChooser.getSelectedFile().getAbsolutePath();
+			System.out.println("salut mec");
+
+			boolean valide = false;
+			int i = 0;
+			while (i < fileTypeFilterList.size() && !valide){
+				valide = selectedFile.endsWith(fileTypeFilterList.get(i));
+				i++;
+			}
+
+			if(!valide){
+				JOptionPane.showMessageDialog(new JFrame(), "Le format de votre fichier n'est pas reconnu par le logiciel.", "Erreur", JOptionPane.ERROR_MESSAGE);
+				return;
+			}
+
 			if (window.getContentPane().getComponentCount() > 0)
 				window.getContentPane().remove(0);
 			window.add(PrintImage.run(selectedFile));
