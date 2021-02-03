@@ -46,7 +46,7 @@ public class Tool {
         return out;
     }
 
-    static Map<String, List<String>> readFile(String nameFile) {
+    static Map<String, List<Integer>> readFile(String nameFile) {
 
         //read the json file
         File file = new File(nameFile);
@@ -61,7 +61,7 @@ public class Tool {
 
             contenu = sb.toString();
             //create the json object from the string
-            JSONObject json = (JSONObject) new JSONObject(contenu).getJSONArray("carte").get(0);
+            JSONObject json = (JSONObject) new JSONObject(contenu).getJSONArray("Document").get(0);
 
             //create the resulting map
             List tmp;

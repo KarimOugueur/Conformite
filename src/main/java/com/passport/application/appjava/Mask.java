@@ -12,11 +12,15 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Mask {
 
 	// Définition d'un angle minimum pour le test d'alignement
 	private static final double MINIMUM_DESKEW_THRESHOLD = 0.7;
+	private static Map<String, List<Integer>> listCoordonate;
 
 	private Mask() {
 	}
@@ -30,7 +34,7 @@ public class Mask {
 		// Appel de la fonction createCoordinateList
 		// Permet de créer une liste à deux dimensions contenant toutes les coordonnées
 		// nécessaire à la création de masque -> (y-, y+, x-, y+)
-		ArrayList<ArrayList<Integer>> areas = createCoordinateList();
+		listCoordonate = createCoordinateList();
 
 		//
 		Image image = ((ImageIcon) source.getIcon()).getImage();
@@ -49,7 +53,7 @@ public class Mask {
 
 		// Appel de la fonction getSub permettant de découper le masque pour en extraire
 		// les matrices correspondant à chaque champ
-		ArrayList<Mat> matChamps = getSub(mask, areas);
+		ArrayList<Mat> matChamps = getSub(mask);
 
 		// Appel de la fonction matToBuff
 		// Permet de convertir chaque matrice correspondant aux champs en BufferedImage
@@ -93,58 +97,8 @@ public class Mask {
 	}
 
 	// Génère une liste de liste de int contenant les coordonnées des champs
-	static ArrayList<ArrayList<Integer>> createCoordinateList() {
-		ArrayList<ArrayList<Integer>> champs = new ArrayList<>();
-		ArrayList<Integer> ca = new ArrayList<>();
-		ca.add(239);
-		ca.add(299);
-		ca.add(1123);
-		ca.add(1395);
-		ArrayList<Integer> name = new ArrayList<>();
-		name.add(328);
-		name.add(383);
-		name.add(560);
-		name.add(1055);
-		ArrayList<Integer> prenom = new ArrayList<>();
-		prenom.add(410);
-		prenom.add(467);
-		prenom.add(560);
-		prenom.add(1055);
-		ArrayList<Integer> sex = new ArrayList<>();
-		sex.add(500);
-		sex.add(547);
-		sex.add(560);
-		sex.add(652);
-		ArrayList<Integer> nationalite = new ArrayList<>();
-		nationalite.add(500);
-		nationalite.add(547);
-		nationalite.add(740);
-		nationalite.add(1055);
-		ArrayList<Integer> dissue = new ArrayList<>();
-		dissue.add(664);
-		dissue.add(718);
-		dissue.add(560);
-		dissue.add(1055);
-		ArrayList<Integer> dexpiry = new ArrayList<>();
-		dexpiry.add(747);
-		dexpiry.add(801);
-		dexpiry.add(560);
-		dexpiry.add(1055);
-		ArrayList<Integer> birth = new ArrayList<>();
-		birth.add(580);
-		birth.add(634);
-		birth.add(560);
-		birth.add(1055);
-		champs.add(ca);
-		champs.add(name);
-		champs.add(prenom);
-		champs.add(sex);
-		champs.add(nationalite);
-		champs.add(dissue);
-		champs.add(dexpiry);
-		champs.add(birth);
-
-		return champs;
+	static Map<String, List<Integer>> createCoordinateList() {
+		return Tool.readFile("Mask/Carte.json");
 	}
 
 	// Dessine le masque sur l'image
@@ -165,25 +119,12 @@ public class Mask {
 
 		// Applique des rectangles autour des champs selon des coordonnées bien précises
 		// calculer en dehors de l'application
-		// Code CA
-		Imgproc.rectangle(mask, new Point(1123, 239), new Point(1395, 299), new Scalar(255, 255, 255), -1, 8, 0);
-		// Nom
-		Imgproc.rectangle(mask, new Point(560, 328), new Point(1055, 383), new Scalar(255, 255, 255), -1, 8, 0);
-		// FirstName
-		Imgproc.rectangle(mask, new Point(560, 410), new Point(1055, 467), new Scalar(255, 255, 255), -1, 8, 0);
-		// Sex
-		Imgproc.rectangle(mask, new Point(560, 500), new Point(652, 547), new Scalar(255, 255, 255), -1, 8, 0);
-		// Nationality
-		Imgproc.rectangle(mask, new Point(740, 500), new Point(1055, 547), new Scalar(255, 255, 255), -1, 8, 0);
-		// Date of issue
-		Imgproc.rectangle(mask, new Point(560, 664), new Point(1055, 718), new Scalar(255, 255, 255), -1, 8, 0);
-		// Date of expiry
-		Imgproc.rectangle(mask, new Point(560, 747), new Point(1055, 801), new Scalar(255, 255, 255), -1, 8, 0);
-		// Code
-		Imgproc.rectangle(mask, new Point(561.5, 341), new Point(685.5, 357), new Scalar(255, 255, 255), -1, 8, 0);
-		// Date of birth
-		Imgproc.rectangle(mask, new Point(560, 580), new Point(1055, 634), new Scalar(255, 255, 255), -1, 8, 0);
-
+		
+		for(Map.Entry m : listCoordonate.entrySet()) {
+			List<Integer> values = (List<Integer>) m.getValue();
+			Imgproc.rectangle(mask, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(255,255,255), -1, 8, 0);
+		}
+		
 		// Création d'une nouvelle matrice
 		Mat cropped = new Mat();
 
@@ -194,20 +135,21 @@ public class Mask {
 
 	// Fonction permettant de retourner une liste de matrice correspondant à chaque
 	// champs défini dans le masque depuis la liste des coordonnées
-	public static ArrayList<Mat> getSub(Mat src, ArrayList<ArrayList<Integer>> listeMat) {
+	public static ArrayList<Mat> getSub(Mat src) {
 
 		// Création d'une liste de matrice
 		ArrayList<Mat> subMats = new ArrayList<>();
 
 		// Boucle la liste des coordonnées de chaque champs
-		for (ArrayList<Integer> matChamp : listeMat) {
-
+		for (Map.Entry m : listCoordonate.entrySet()) {
+			List<Integer> values = (List<Integer>) m.getValue();
 			// Création de matrices selon les coordonnées x,y de chaque champs
-			Mat subMat = src.submat(matChamp.get(0), matChamp.get(1), matChamp.get(2), matChamp.get(3));
+			Mat subMat = src.submat(values.get(0), values.get(1), values.get(2), values.get(3));
 
 			// Ajout de matrice dans la liste créer auparevent
 			subMats.add(subMat);
 		}
+
 		return subMats;
 	}
 
