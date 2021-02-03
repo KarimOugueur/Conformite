@@ -13,59 +13,68 @@ import javax.swing.*;
 import java.awt.image.BufferedImage;
 import java.io.*;
 import java.text.ParseException;
-import java.util.List;
+import java.util.*;
 
 public class Tool {
 
-	private Tool() {
-	}
+    private Tool() {
+    }
 
-	static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
-		BufferedImage bufImage = matToBufferedImage(mask);
-		frame.setIcon(new ImageIcon(bufImage));
-		frame.setName("Image");
-		return frame;
-	}
+    static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
+        BufferedImage bufImage = matToBufferedImage(mask);
+        frame.setIcon(new ImageIcon(bufImage));
+        frame.setName("Image");
+        return frame;
+    }
 
-	static BufferedImage matToBufferedImage(Mat matrix) throws IOException {
-		MatOfByte mob = new MatOfByte();
-		Imgcodecs.imencode(".bmp", matrix, mob);
-		return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
-	}
+    static BufferedImage matToBufferedImage(Mat matrix) throws IOException {
+        MatOfByte mob = new MatOfByte();
+        Imgcodecs.imencode(".bmp", matrix, mob);
+        return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
+    }
 
-	static Mat bufferedImageToMat(BufferedImage image) throws IOException {
-		ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-		ImageIO.write(image, "bmp", byteArrayOutputStream);
-		byteArrayOutputStream.flush();
-		return Imgcodecs.imdecode(new MatOfByte(byteArrayOutputStream.toByteArray()), Imgcodecs.IMREAD_UNCHANGED);
-	}
+    static Mat bufferedImageToMat(BufferedImage image) throws IOException {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        ImageIO.write(image, "bmp", byteArrayOutputStream);
+        byteArrayOutputStream.flush();
+        return Imgcodecs.imdecode(new MatOfByte(byteArrayOutputStream.toByteArray()), Imgcodecs.IMREAD_UNCHANGED);
+    }
 
-	static Mat convertMat(Mat src) {
-		Mat out = new Mat(src.rows(), src.cols(), CvType.CV_8UC1);
-		Imgproc.cvtColor(src, out, Imgproc.COLOR_RGB2GRAY);
-		return out;
-	}
+    static Mat convertMat(Mat src) {
+        Mat out = new Mat(src.rows(), src.cols(), CvType.CV_8UC1);
+        Imgproc.cvtColor(src, out, Imgproc.COLOR_RGB2GRAY);
+        return out;
+    }
 
-	static List<Block> readFile(String nameFile) {
+    static Map<String, List<String>> readFile(String nameFile) {
 
-		File file = new File("mask/card.json");
-		String contenu;
-		try {
-			BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
-			StringBuilder sb = new StringBuilder();
-			while ((contenu = reader.readLine()) != null)
-				sb.append(contenu);
+        //read the json file
+        File file = new File(nameFile);
+        String contenu;
+        Map ret = new HashMap();
+        try {
+            BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+            StringBuilder sb = new StringBuilder();
+            while ((contenu = reader.readLine()) != null) {
+                sb.append(contenu.trim());
+            }
 
-			contenu = sb.toString();
-			System.out.println(contenu);
-			JSONObject json = new JSONObject(contenu);
+            contenu = sb.toString();
+            //create the json object from the string
+            JSONObject json = (JSONObject) new JSONObject(contenu).getJSONArray("carte").get(0);
 
-		} catch (FileNotFoundException e) {
-			e.printStackTrace();
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-		return null;
+            //create the resulting map
+            List tmp;
+            for (String key : json.keySet()) {
+                tmp = new ArrayList();
+                json.getJSONArray(key).iterator().forEachRemaining(tmp::add);
+                ret.put(key, tmp);
 
-	}
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        return ret;
+    }
 }
