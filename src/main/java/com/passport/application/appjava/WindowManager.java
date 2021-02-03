@@ -76,9 +76,9 @@ public class WindowManager implements ActionListener {
 	}
 
 	private void OpenDocument() {
+		fileChooser.setCurrentDirectory(new File("document/image"));
 		if (fileChooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
 			String selectedFile = fileChooser.getSelectedFile().getAbsolutePath();
-			System.out.println("salut mec");
 
 			boolean valide = false;
 			int i = 0;
