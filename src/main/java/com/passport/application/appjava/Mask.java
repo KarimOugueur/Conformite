@@ -30,11 +30,13 @@ public class Mask {
 		JOptionPane popup = new JOptionPane();
 		popup.setName("test");
 		JLabel frame = new JLabel();
-
+		
+		String doc = displayAvailablesMask();
+		
 		// Appel de la fonction createCoordinateList
 		// Permet de créer une liste à deux dimensions contenant toutes les coordonnées
 		// nécessaire à la création de masque -> (y-, y+, x-, y+)
-		listCoordonate = createCoordinateList();
+		listCoordonate = createCoordinateList(doc);
 
 		//
 		Image image = ((ImageIcon) source.getIcon()).getImage();
@@ -96,9 +98,15 @@ public class Mask {
 		return Tool.getJLabel(frame, mask);
 	}
 
+	private static String displayAvailablesMask() {
+		WindowManager window = new WindowManager(new JFrame());
+		window.addFilter(new FileTypeFilter(".json", "json File") );
+		return window.openDocument("Mask");
+	}
+
 	// Génère une liste de liste de int contenant les coordonnées des champs
-	static Map<String, List<Integer>> createCoordinateList() {
-		return Tool.readFile("Mask/Carte.json");
+	static Map<String, List<Integer>> createCoordinateList(String document) {
+		return Tool.readFile(document);
 	}
 
 	// Dessine le masque sur l'image
