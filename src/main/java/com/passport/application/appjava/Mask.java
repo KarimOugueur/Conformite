@@ -95,7 +95,9 @@ public class Mask {
 				"Réussite", JOptionPane.ERROR_MESSAGE);
 
 		// Si les résultats des tests sont positifs alors on renvoi
-		return Tool.getJLabel(frame, mask);
+		//return Tool.getJLabel(frame, mask);
+		Mat retMask = createReturnMask(matImage);
+		return Tool.getJLabel(frame, retMask);
 	}
 
 	private static String displayAvailablesMask() {
@@ -140,7 +142,22 @@ public class Mask {
 		dst.copyTo(cropped, mask);
 		return cropped;
 	}
+	
+//Mask avc les contours verts
+	public static Mat createReturnMask(Mat image) {
+		// Création d'une matrice tampon ayant les dimensions de l'image
+		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
 
+		
+		for(Map.Entry m : listCoordonate.entrySet()) {
+			List<Integer> values = (List<Integer>) m.getValue();
+			Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0, 255, 0));
+		}
+		
+		return image;
+	}
+	
+	
 	// Fonction permettant de retourner une liste de matrice correspondant à chaque
 	// champs défini dans le masque depuis la liste des coordonnées
 	public static ArrayList<Mat> getSub(Mat src) {
