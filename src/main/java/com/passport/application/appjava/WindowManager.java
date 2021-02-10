@@ -1,6 +1,9 @@
 package com.passport.application.appjava;
 
 import javax.swing.*;
+
+import java.awt.Dimension;
+import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
@@ -14,8 +17,9 @@ public class WindowManager implements ActionListener {
 	private final JFileChooser fileChooser;
 	private final JFrame window;
 	private Analyse an;
+	private Dimension dimension;
 
-	public WindowManager(JFrame window) {
+	public WindowManager(JFrame window, Dimension dimension) {
 
 		// declaration du selecteur de fichier
 		fileChooser = new JFileChooser();
@@ -28,6 +32,7 @@ public class WindowManager implements ActionListener {
 		// declaration des classes utiles
 		this.window = window;
 		this.an = new Analyse(window);
+		this.dimension = dimension;
 
 	}
 
@@ -72,7 +77,7 @@ public class WindowManager implements ActionListener {
 			String selectedFile = fileChooser.getSelectedFile().getAbsolutePath();
 			if (window.getContentPane().getComponentCount() > 0)
 				window.getContentPane().remove(0);
-			window.add(PrintImage.run(selectedFile));
+			window.add(PrintImage.run(selectedFile, dimension));
 			window.repaint();
 			window.revalidate();
 			window.setVisible(true);
