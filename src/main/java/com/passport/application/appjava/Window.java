@@ -3,14 +3,18 @@ package com.passport.application.appjava;
 import org.opencv.core.Core;
 
 import javax.swing.*;
+
+import java.awt.Dimension;
+import java.awt.Toolkit;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 
 public class Window extends JFrame {
-
+	Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+	
     public Window() {
         this.setTitle("Main window");
-        this.setSize(400, 400);
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
         this.setLocationRelativeTo(null);
         this.setJMenuBar(this.menu());
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -25,7 +29,7 @@ public class Window extends JFrame {
         JMenuItem menuItem;
 
         //Create the windowmanager
-        WindowManager WindowM = new WindowManager(this);
+        WindowManager WindowM = new WindowManager(this, screenSize);
 
         //Create the menu bar.
         menuBar = new JMenuBar();
