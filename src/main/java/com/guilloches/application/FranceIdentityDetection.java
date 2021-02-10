@@ -36,8 +36,9 @@ public class FranceIdentityDetection extends Detection {
 			// d'identité.
 			CascadeClassifier classifier = new CascadeClassifier(ScanManager.path + "lbpcascade_frontalface.xml");
 
+			
 			MatOfRect faceDetections = new MatOfRect();
-			classifier.detectMultiScale(src, faceDetections);
+			classifier.detectMultiScale(src, faceDetections, 1.2, 3);
 
 			// Coin supérieur gauche du visage.
 			int startX = 0;
