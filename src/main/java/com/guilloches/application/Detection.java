@@ -1,6 +1,7 @@
 package com.guilloches.application;
 
 import org.json.JSONObject;
+import org.opencv.core.Mat;
 
 import com.utilities.Scan;
 import com.utilities.ScanManager;
@@ -21,6 +22,7 @@ public abstract class Detection {
 	private JSONObject response;
 	private String resultPath;
 	File file;
+	protected Mat src;
 
 	public Detection() {
 
@@ -86,6 +88,10 @@ public abstract class Detection {
 
 	public String toString() {
 		return "Carte d'identité française";
+	}
+
+	public Mat getMat(){
+		return this.src;
 	}
 
 }

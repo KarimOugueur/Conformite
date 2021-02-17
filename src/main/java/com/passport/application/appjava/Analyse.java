@@ -2,6 +2,9 @@ package com.passport.application.appjava;
 
 import javax.swing.*;
 
+import org.opencv.core.Mat;
+
+import com.guilloches.application.Detection;
 import com.guilloches.application.FranceIdentityDetection;
 
 import java.awt.event.ActionEvent;
@@ -54,10 +57,10 @@ public class Analyse implements ActionListener {
 
 				} else if (type.equals(AnalyseType.GUILLOCHE)) {
 
-					FranceIdentityDetection fid1 = new FranceIdentityDetection(new File(path));
+					Detection fid1 = new FranceIdentityDetection(new File(path));
 					fid1.execution();
-
-					// à changer
+					Mat resultImage = fid1.getMat();
+					source = Tool.getJLabel(source, resultImage);
 					System.out.println("Piece-: " + fid1.getResult());
 
 				} else if (type.equals(AnalyseType.MASK)) {

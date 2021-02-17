@@ -7,6 +7,7 @@ import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 import org.opencv.objdetect.CascadeClassifier;
 
+import com.passport.application.appjava.Tool;
 import com.utilities.*;
 
 import java.awt.*;
@@ -30,17 +31,14 @@ public class FranceIdentityDetection extends Detection {
 		if (this.getScan() != null) {
 
 			nu.pattern.OpenCV.loadLocally();
-			Mat src = Imgcodecs.imread(ScanManager.path + this.getScan().getPath());
+			src = Imgcodecs.imread(ScanManager.path + this.getScan().getPath());
 
 			// Indique la cascade de Haar à utiliser pour reconnaître le visage sur la photo
 			// d'identité.
 			CascadeClassifier classifier = new CascadeClassifier(ScanManager.path + "lbpcascade_frontalface.xml");
-
 			
 			MatOfRect faceDetections = new MatOfRect();
 			classifier.detectMultiScale(src, faceDetections, 1.2, 3);
-
-			//TODO : vérifier les paramètres et analyser sur l'image en noir et blanc (cf https://www.youtube.com/watch?v=-3xbAkCWJCc)
 
 			// Coin supérieur gauche du visage.
 			int startX = 0;
