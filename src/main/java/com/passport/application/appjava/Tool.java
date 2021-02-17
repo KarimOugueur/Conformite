@@ -14,12 +14,12 @@ import javax.swing.*;
 import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.*;
-import java.text.ParseException;
+import java.text.ParseException;  
 import java.util.*;
 
 
 
-public class Tool {
+public class Tool { 
 
     private Tool() {
     }
