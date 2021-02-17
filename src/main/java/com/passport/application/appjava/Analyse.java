@@ -47,7 +47,7 @@ public class Analyse implements ActionListener {
 	void buttonActionPerformed(AnalyseType type) throws IOException {
 		if (window.getContentPane().getComponentCount() > 0) {
 			JLabel source = (JLabel) window.getContentPane().getComponent(0);
-			window.remove(window.getContentPane().getComponent(0));
+		//	window.remove(window.getContentPane().getComponent(0));
 			try {
 				if (type.equals(AnalyseType.COMPLETE)) {
 					System.out.println("Comp");

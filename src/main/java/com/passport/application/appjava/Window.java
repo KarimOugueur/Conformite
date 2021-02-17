@@ -4,13 +4,10 @@ import org.opencv.core.Core;
 
 import javax.swing.*;
 
-import java.awt.Dimension;
-import java.awt.Toolkit;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 
 public class Window extends JFrame {
-	Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 	
     public Window() {
         this.setTitle("Main window");
@@ -29,7 +26,7 @@ public class Window extends JFrame {
         JMenuItem menuItem;
 
         //Create the windowmanager
-        WindowManager WindowM = new WindowManager(this, screenSize);
+        WindowManager WindowM = new WindowManager(this);
 
         //Create the menu bar.
         menuBar = new JMenuBar();

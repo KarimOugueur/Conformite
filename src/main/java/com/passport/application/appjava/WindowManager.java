@@ -17,9 +17,8 @@ public class WindowManager implements ActionListener {
 	private final JFileChooser fileChooser;
 	private final JFrame window;
 	private Analyse an;
-	private Dimension dimension;
 
-	public WindowManager(JFrame window, Dimension dimension) {
+	public WindowManager(JFrame window) {
 
 		// declaration du selecteur de fichier
 		fileChooser = new JFileChooser();
@@ -32,7 +31,6 @@ public class WindowManager implements ActionListener {
 		// declaration des classes utiles
 		this.window = window;
 		this.an = new Analyse(window);
-		this.dimension = dimension;
 
 	}
 
@@ -77,7 +75,7 @@ public class WindowManager implements ActionListener {
 			String selectedFile = fileChooser.getSelectedFile().getAbsolutePath();
 			if (window.getContentPane().getComponentCount() > 0)
 				window.getContentPane().remove(0);
-			window.add(PrintImage.run(selectedFile, dimension));
+			window.add(PrintImage.run(selectedFile));
 			window.repaint();
 			window.revalidate();
 			window.setVisible(true);
