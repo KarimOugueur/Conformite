@@ -38,7 +38,7 @@ public class FranceIdentityDetection extends Detection {
 
 			
 			MatOfRect faceDetections = new MatOfRect();
-			classifier.detectMultiScale(src, faceDetections, 1.2, 4);
+			classifier.detectMultiScale(src, faceDetections, 1.2, 3);
 
 			//TODO : vérifier les paramètres et analyser sur l'image en noir et blanc (cf https://www.youtube.com/watch?v=-3xbAkCWJCc)
 
@@ -55,10 +55,10 @@ public class FranceIdentityDetection extends Detection {
 			for (Rect rect : faceDetections.toArray()) {
 
 				if (rect.width * rect.height > size) {
-					startX = rect.x - 15;
-					startY = rect.y - 30;
-					endX = rect.x + rect.width + 15;
-					endY = rect.y + rect.height + 30;
+					startX = rect.x ;
+					startY = rect.y ;
+					endX = rect.x + rect.width ;
+					endY = rect.y + rect.height;
 					size = rect.width * rect.height;
 				}
 
@@ -72,7 +72,8 @@ public class FranceIdentityDetection extends Detection {
 			int height = this.getHeight();
 
 			int pixels = 0; // Nombre de pixels dans le cadre entourant le visage détecté.
-			int colors = 0; // Nombre de pixels de couleur correspondante à celle des guilloches.
+			int colorsGuilloche = 0; // Nombre de pixels de couleur correspondante à celle des guilloches.
+			int couleur = 0 ; // Nombre de pixels de couleurs, pour voir si la photo est en couleur.
 
 			// On parcourt le cadre à la recherche des pixels composants les guilloches.
 			for (int col = 0; col < width; col++) {
@@ -97,11 +98,15 @@ public class FranceIdentityDetection extends Detection {
 						if (row > startY && row < endY) {
 							pixels++;
 
+							if(value>10 && sat>10) {
+								couleur ++ ;
+								
+							}
 							// Si le pixel est de couleur correspondante à celle des guilloches alors on
 							// incrémente "colors" et on affiche un point bleu à son emplacement.
 							if (deg >= 140 && deg < 210 && value > 20 && sat > 5) {
-								colors++;
-								Imgproc.rectangle(src, new Point(col, row), new Point(col, row), new Scalar(255, 0, 0),
+								colorsGuilloche++;
+								Imgproc.rectangle(src, new Point(col, row), new Point(col, row), new Scalar(255,0 , 0),
 										1);
 							}
 						}
@@ -116,11 +121,12 @@ public class FranceIdentityDetection extends Detection {
 			Imgcodecs.imwrite(ScanManager.path + facePath, src);
 			ScanManager.delete(this.getScan().getPath());
 
-			System.out.println(colors);
+			System.out.println(colorsGuilloche);
 			System.out.println(pixels);
+			System.out.println(couleur);
 
 			// Détermine si les guilloches sont valables ou non.
-			this.setResult((colors > (pixels * 0.07)) && (colors < (pixels * 0.40)));
+			this.setResult((colorsGuilloche > (pixels * 0.07)) && (colorsGuilloche < (pixels * 0.40)) && (couleur < (pixels * 0.3)));
 		}
 	}
 
