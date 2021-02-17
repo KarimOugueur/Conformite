@@ -17,8 +17,8 @@ public class PrintImage {
     }
 
     public static JLabel run(String filePath) {
-        JLabel frame = new JLabel();
-        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+       JLabel frame = new JLabel();
+       Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
        try {
     	   frame.setSize(screenSize);
            Mat image = Imgcodecs.imread(filePath);
