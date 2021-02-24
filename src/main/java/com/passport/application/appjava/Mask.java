@@ -74,30 +74,30 @@ public class Mask {
 
 		// Teste si la liste issue du test d'Alignement est vide
 		// Si la liste contient des élements alors le résultat du test est négatif
-//		if (!testA.isEmpty()) {
-//			JOptionPane.showMessageDialog(popup, "Test D'Alignement échoué, Document non valide !", "Echec",
-//					JOptionPane.ERROR_MESSAGE);
+		if (!testA.isEmpty()) {
+			JOptionPane.showMessageDialog(popup, "Test D'Alignement échoué, Document non valide !", "Echec",
+					JOptionPane.ERROR_MESSAGE);
 //
 //			// Affiche le premier champ en erreur
 //			return Tool.getJLabel(frame, Tool.bufferedImageToMat(testA.get(0).getBufferedImage()));
-//		}
+		}
 //
 //		// Teste si la liste issue du test de Décalage est vide
 //		// Si la liste contient des élements alors le résultat du test est négatif
-//		if (!testD.isEmpty()) {
-//			JOptionPane.showMessageDialog(popup, "Test de Décalage échoué, Document non valide !", "Echec",
-//					JOptionPane.ERROR_MESSAGE);
-//
+		else if (!testD.isEmpty()) {
+			JOptionPane.showMessageDialog(popup, "Test de Décalage échoué, Document non valide !", "Echec",
+					JOptionPane.ERROR_MESSAGE);
+
 //			// Affiche le premier champ en erreur
 //			return Tool.getJLabel(frame, Tool.bufferedImageToMat(testD.get(0).getBufferedImage()));
-//		}
+		}else
 		JOptionPane.showMessageDialog(popup, "Tous les tests ont été réalisés avec succes. Le document est valide",
 				"Réussite", JOptionPane.ERROR_MESSAGE);
 
 		// Si les résultats des tests sont positifs alors on renvoi
 		//return Tool.getJLabel(frame, mask);
 		//Mat retMask = createReturnMask(matImage);
-		//Mat retMask = createReturnOneTest(matImage, testA,listeBuffobj);
+		//Mat retMask = createReturnOneTest(matImage, testD,listeBuffobj);
 		Mat retMask = createReturnRedMask(matImage, testA,testD, listeBuffobj);
 		//Mat retMask2 = createReturnRedMask(retMask, testD, listeBuffobj);
 		return Tool.getJLabel(frame, retMask);
@@ -218,7 +218,6 @@ public class Mask {
 		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
 
 		if (error.isEmpty()) {
-			System.out.println("Ah le batard");
 			for (Map.Entry m : listCoordonate.entrySet()) {
 				List<Integer> values = (List<Integer>) m.getValue();
 
@@ -227,19 +226,13 @@ public class Mask {
 			}
 		} else {
 			// ArrayList<Mat> matChamps = getSub(createMask());
-			System.out.println("yo");
 			int count = 0;
-			System.out.println("lbo : " + lBo.toString());
-			System.out.println("error : " + error.toString());
 			boolean red = false;
 			for (Map.Entry m : listCoordonate.entrySet()) {
 				red = false;
 				List<Integer> values = (List<Integer>) m.getValue();
 				for (Buffobj test : error) {
 					if (test.equals(lBo.get(count))) {
-						System.out.println("Erreur");
-						// Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new
-						// Point(values.get(3), values.get(1)), new Scalar(0, 0, 255));
 						Imgproc.rectangle(image, new Point(values.get(2), values.get(0)),
 								new Point(values.get(3), values.get(1)), new Scalar(0, 0, 255), 2, 1, 0);
 						red = true;
@@ -247,8 +240,6 @@ public class Mask {
 				}
 				count++;
 				if (!red) {
-					// Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new
-					// Point(values.get(3), values.get(1)), new Scalar(0, 255, 0));
 					Imgproc.rectangle(image, new Point(values.get(2), values.get(0)),
 							new Point(values.get(3), values.get(1)), new Scalar(0, 255, 0), 2, 1, 0);
 				}
