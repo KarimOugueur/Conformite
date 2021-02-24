@@ -3,11 +3,17 @@ package com.passport.application.appjava;
 import javax.swing.*;
 
 import com.guilloches.application.FranceIdentityDetection;
+import net.sourceforge.tess4j.ITessAPI;
+import net.sourceforge.tess4j.Tesseract;
+import net.sourceforge.tess4j.Word;
 
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -50,7 +56,20 @@ public class Analyse implements ActionListener {
 			window.remove(window.getContentPane().getComponent(0));
 			try {
 				if (type.equals(AnalyseType.COMPLETE)) {
-					System.out.println("Comp");
+					System.out.println("Complète (tesseract pour le moment)");
+					Tesseract ocr = new Tesseract();
+
+					ocr.setLanguage("fra");
+					ocr.setTessVariable("user_defined_dpi", "300");
+					ocr.setTessVariable("tessedit_char_whitelist", "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz/.'-°(): <");
+
+					BufferedImage img = (BufferedImage)((ImageIcon) source.getIcon()).getImage();
+					List<Word> words = ocr.getWords(img, ITessAPI.TessPageIteratorLevel.RIL_WORD);
+					for(Word w : words){
+						Point point1 = new Point(w.getBoundingBox().x, w.getBoundingBox().y);
+						Point point2 = new Point(w.getBoundingBox().x + w.getBoundingBox().width, w.getBoundingBox().y + w.getBoundingBox().height);
+						System.out.printf("%s [Confidence: %f Point1: %s Point2: %s]%n", w.getText(), w.getConfidence(), point1.toString(), point2.toString());
+					}
 
 				} else if (type.equals(AnalyseType.GUILLOCHE)) {
 
