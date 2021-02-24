@@ -1,8 +1,8 @@
 package com.passport.application.appjava;
 
 import com.recognition.software.jdeskew.ImageDeskew;
-import org.opencv.core.*;
 import org.opencv.core.Point;
+import org.opencv.core.*;
 import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 
@@ -12,7 +12,6 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -148,7 +147,6 @@ public class Mask {
 		// Création d'une matrice tampon ayant les dimensions de l'image
 		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
 
-		
 		for(Map.Entry m : listCoordonate.entrySet()) {
 			List<Integer> values = (List<Integer>) m.getValue();
 			Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0, 255, 0));

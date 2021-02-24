@@ -31,7 +31,6 @@ public class Window extends JFrame {
 
 		// Create the windowmanager
 		WindowManager WindowM = new WindowManager(this);
-
 		// Create the menu bar.
 		menuBar = new JMenuBar();
 
@@ -40,6 +39,14 @@ public class Window extends JFrame {
 		menu.setMnemonic(KeyEvent.VK_A);
 		menu.getAccessibleContext().setAccessibleDescription("Control the window");
 		menuBar.add(menu);
+
+		// a group of JMenuItems
+		menuItem = new JMenuItem("Open", KeyEvent.VK_A);
+		menuItem.setName("Open");
+		menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_A, InputEvent.ALT_DOWN_MASK));
+		menuItem.getAccessibleContext().setAccessibleDescription("Allow you to select and open a file");
+		menuItem.addActionListener(WindowM);
+		menu.add(menuItem);
 
 		// a group of JMenuItems
 		menuItem = new JMenuItem("Close", KeyEvent.VK_T);
@@ -55,13 +62,7 @@ public class Window extends JFrame {
 		menu.getAccessibleContext().setAccessibleDescription("Control the content");
 		menuBar.add(menu);
 
-		// a group of JMenuItems
-		menuItem = new JMenuItem("Open", KeyEvent.VK_T);
-		menuItem.setName("Open");
-		menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_2, InputEvent.ALT_DOWN_MASK));
-		menuItem.getAccessibleContext().setAccessibleDescription("Allow you to select and open a file");
-		menuItem.addActionListener(WindowM);
-		menu.add(menuItem);
+
 
 		// a group of JMenuItems
 		menuItem = new JMenuItem("Analyse complète", KeyEvent.VK_T);
