@@ -1,8 +1,8 @@
 package com.passport.application.appjava;
 
 import com.recognition.software.jdeskew.ImageDeskew;
-import org.opencv.core.Point;
 import org.opencv.core.*;
+import org.opencv.core.Point;
 import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 
@@ -12,6 +12,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -73,29 +74,30 @@ public class Mask {
 
 		// Teste si la liste issue du test d'Alignement est vide
 		// Si la liste contient des élements alors le résultat du test est négatif
-		if (!testA.isEmpty()) {
-			JOptionPane.showMessageDialog(popup, "Test D'Alignement échoué, Document non valide !", "Echec",
-					JOptionPane.ERROR_MESSAGE);
-
-			// Affiche le premier champ en erreur
-			return Tool.getJLabel(frame, Tool.bufferedImageToMat(testA.get(0).getBufferedImage()));
-		}
-
-		// Teste si la liste issue du test de Décalage est vide
-		// Si la liste contient des élements alors le résultat du test est négatif
-		if (!testD.isEmpty()) {
-			JOptionPane.showMessageDialog(popup, "Test de Décalage échoué, Document non valide !", "Echec",
-					JOptionPane.ERROR_MESSAGE);
-
-			// Affiche le premier champ en erreur
-			return Tool.getJLabel(frame, Tool.bufferedImageToMat(testD.get(0).getBufferedImage()));
-		}
+//		if (!testA.isEmpty()) {
+//			JOptionPane.showMessageDialog(popup, "Test D'Alignement échoué, Document non valide !", "Echec",
+//					JOptionPane.ERROR_MESSAGE);
+//
+//			// Affiche le premier champ en erreur
+//			return Tool.getJLabel(frame, Tool.bufferedImageToMat(testA.get(0).getBufferedImage()));
+//		}
+//
+//		// Teste si la liste issue du test de Décalage est vide
+//		// Si la liste contient des élements alors le résultat du test est négatif
+//		if (!testD.isEmpty()) {
+//			JOptionPane.showMessageDialog(popup, "Test de Décalage échoué, Document non valide !", "Echec",
+//					JOptionPane.ERROR_MESSAGE);
+//
+//			// Affiche le premier champ en erreur
+//			return Tool.getJLabel(frame, Tool.bufferedImageToMat(testD.get(0).getBufferedImage()));
+//		}
 		JOptionPane.showMessageDialog(popup, "Tous les tests ont été réalisés avec succes. Le document est valide",
 				"Réussite", JOptionPane.ERROR_MESSAGE);
 
 		// Si les résultats des tests sont positifs alors on renvoi
 		//return Tool.getJLabel(frame, mask);
-		Mat retMask = createReturnMask(matImage);
+		//Mat retMask = createReturnMask(matImage);
+		Mat retMask = createReturnRedMask(matImage, testD, listeBuffobj);
 		return Tool.getJLabel(frame, retMask);
 	}
 
@@ -147,6 +149,7 @@ public class Mask {
 		// Création d'une matrice tampon ayant les dimensions de l'image
 		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
 
+		
 		for(Map.Entry m : listCoordonate.entrySet()) {
 			List<Integer> values = (List<Integer>) m.getValue();
 			Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0, 255, 0));
@@ -155,6 +158,35 @@ public class Mask {
 		return image;
 	}
 	
+	public static Mat createReturnRedMask(Mat image, ArrayList<Buffobj> error,ArrayList<Buffobj> lBo) {
+		// Création d'une matrice tampon ayant les dimensions de l'image
+		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
+
+		if(error.isEmpty()) {
+		for(Map.Entry m : listCoordonate.entrySet()) {
+			List<Integer> values = (List<Integer>) m.getValue();
+			Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0,255,0), 2, 1, 0);
+		}
+		} else {
+			int count=0;
+			boolean red = false;
+			for(Map.Entry m : listCoordonate.entrySet()) {
+				red= false;
+				List<Integer> values = (List<Integer>) m.getValue();
+				for(Buffobj test : error) {
+					if (test.equals(lBo.get(count))){
+						Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0,0,255), 2, 1, 0);
+						red = true;
+					}
+				}
+				count++;
+				if(!red) {
+				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0,255,0), 2, 1, 0);
+				}
+		}
+				}
+		return image;
+	}
 	
 	// Fonction permettant de retourner une liste de matrice correspondant à chaque
 	// champs défini dans le masque depuis la liste des coordonnées
@@ -207,6 +239,7 @@ public class Mask {
 
 		// Création d'une liste d'objets Buffobj
 		ArrayList<Buffobj> listeInvalide = new ArrayList<>();
+		ArrayList<Buffobj> listeInvalideRed = new ArrayList<>();
 
 		// Parcours la liste des objets Buffobj en entrée
 		for (Buffobj bo : listeBuffobj) {
@@ -227,10 +260,12 @@ public class Mask {
 
 				// On ajoute cette objet à la liste invalide
 				listeInvalide.add(bofalse);
+				listeInvalideRed.add(bofalse);
 			}
 		}
 		// Renvoie la liste contenant tous les champs qui ne passent pas le test
-		return listeInvalide;
+		//return listeInvalide;
+		return listeInvalideRed;
 	}
 
 	// Fonction pour tester le décalage entre la premiere lettre et le bord gauche
@@ -277,6 +312,7 @@ public class Mask {
 
 		// Création d'une liste d'objets Buffobj
 		ArrayList<Buffobj> listeInvalide = new ArrayList<>();
+		ArrayList<Buffobj> listeInvalideRed = new ArrayList<>(); // pr cadre rouge
 
 		// Boucle la liste des Buffobj de la liste biliste
 		// la variable a contient la coordonnée x du premier pixel noir du premier
@@ -288,14 +324,18 @@ public class Mask {
 			// alors ce champ est décallé. Il est donc ajouter à la liste invalide
 			if (listBo.get(i).getX() > (xPos + 1)) {
 				listeInvalide.add(listBo.get(i));
+				listeInvalideRed.add(listeBuffobj.get(i));
+				
 			}
 			if (listBo.get(i).getX() < (xPos - 1)) {
 				listeInvalide.add(listBo.get(i));
+				listeInvalideRed.add(listeBuffobj.get(i));
 			}
 		}
 
 		// Renvoie une liste d'objet Buffobj contenant les champs décaler et donc non
 		// valide
-		return listeInvalide;
+		//return listeInvalide;
+		return listeInvalideRed;
 	}
 }
