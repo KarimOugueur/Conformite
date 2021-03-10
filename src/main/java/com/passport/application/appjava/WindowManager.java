@@ -71,7 +71,7 @@ public class WindowManager implements ActionListener {
 		String comp = AnalyseType.COMPLETE.toString();
 		switch (c) {
 		case "Open":
-			String doc = openDocument("document/image");
+			String doc = openDocument("document/sejour");
 			if (doc != null) {
 				displayImage(doc);
 				an.setPath(RetrivesPath());
