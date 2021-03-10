@@ -37,6 +37,6 @@ public class AppJavaTest {
         window.menuItem("Analyse").click();
         JOptionPaneFixture frame = JOptionPaneFinder.findOptionPane().using(window.robot());
         frame.pressKey(VK_ENTER);
-        window.menuItem("Close").click();
+        //window.menuItem("Close").click();
     }
 }
