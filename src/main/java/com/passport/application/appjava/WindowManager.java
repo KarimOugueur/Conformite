@@ -125,6 +125,7 @@ public class WindowManager implements ActionListener {
 		window.repaint();
 		window.revalidate();
 		window.setVisible(true);
+		
 	}
 
 	/**

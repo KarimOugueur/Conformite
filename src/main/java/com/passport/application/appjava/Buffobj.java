@@ -33,7 +33,7 @@ public class Buffobj {
     }
 	@Override
 	public String toString() {
-		return "Buffobj [bi=" + bi + ", angle=" + angle + ", x=" + x + "]";
+		return "Buffobj [bi=" + bi.toString() + ", angle=" + angle + ", x=" + x + "]";
 	}
     
     
