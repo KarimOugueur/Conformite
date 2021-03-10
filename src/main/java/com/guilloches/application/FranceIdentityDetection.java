@@ -1,13 +1,11 @@
 package com.guilloches.application;
 
-import org.opencv.core.*;
-
+import com.utilities.ScanManager;
 import org.opencv.core.Point;
+import org.opencv.core.*;
 import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 import org.opencv.objdetect.CascadeClassifier;
-
-import com.utilities.*;
 
 import java.awt.*;
 import java.io.File;
@@ -117,7 +115,6 @@ public class FranceIdentityDetection extends Detection {
 			this.setResult((colors > (pixels * 0.15)) && (colors < (pixels * 0.40)));
 		}
 	}
-
 	@Override
 	public String toString() {
 		return "Carte d'identité française";

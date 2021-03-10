@@ -4,17 +4,21 @@ import org.opencv.core.Mat;
 import org.opencv.imgcodecs.Imgcodecs;
 
 import javax.swing.*;
+
+import java.awt.Dimension;
+import java.awt.Toolkit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
+ 
 public class PrintImage {
     private PrintImage() {
     }
 
     public static JLabel run(String filePath) {
         JLabel frame = new JLabel();
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
        try {
-    	   
+           frame.setSize(screenSize);
            Mat image = Imgcodecs.imread(filePath);
            return Tool.getJLabel(frame, image);
        }
@@ -22,7 +26,7 @@ public class PrintImage {
        {
            Logger.getLogger(PrintImage.class.getName()).log(Level.SEVERE, null, ex);
        }
-       
+
        return frame;
-    } 
+    }
 }
