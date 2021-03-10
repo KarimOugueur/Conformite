@@ -30,9 +30,9 @@ public class Mask {
 		JOptionPane popup = new JOptionPane();
 		popup.setName("test");
 		JLabel frame = new JLabel();
-		
+
 		String doc = displayAvailablesMask();
-		
+
 		// Appel de la fonction createCoordinateList
 		// Permet de créer une liste à deux dimensions contenant toutes les coordonnées
 		// nécessaire à la création de masque -> (y-, y+, x-, y+)
@@ -84,28 +84,28 @@ public class Mask {
 //
 //		// Teste si la liste issue du test de Décalage est vide
 //		// Si la liste contient des élements alors le résultat du test est négatif
-		else if (!testD.isEmpty()) {
+		if (!testD.isEmpty()) {
 			JOptionPane.showMessageDialog(popup, "Test de Décalage échoué, Document non valide !", "Echec",
 					JOptionPane.ERROR_MESSAGE);
 
 //			// Affiche le premier champ en erreur
 //			return Tool.getJLabel(frame, Tool.bufferedImageToMat(testD.get(0).getBufferedImage()));
-		}else
-		JOptionPane.showMessageDialog(popup, "Tous les tests ont été réalisés avec succes. Le document est valide",
-				"Réussite", JOptionPane.ERROR_MESSAGE);
+		} else
+			JOptionPane.showMessageDialog(popup, "Tous les tests ont été réalisés avec succes. Le document est valide",
+					"Réussite", JOptionPane.ERROR_MESSAGE);
 
 		// Si les résultats des tests sont positifs alors on renvoi
-		//return Tool.getJLabel(frame, mask);
-		//Mat retMask = createReturnMask(matImage);
-		//Mat retMask = createReturnOneTest(matImage, testD,listeBuffobj);
-		Mat retMask = createReturnRedMask(matImage, testA,testD, listeBuffobj);
-		//Mat retMask2 = createReturnRedMask(retMask, testD, listeBuffobj);
+		// return Tool.getJLabel(frame, mask);
+		// Mat retMask = createReturnMask(matImage);
+		// Mat retMask = createReturnOneTest(matImage, testD,listeBuffobj);
+		Mat retMask = createReturnRedMask(matImage, testA, testD, listeBuffobj);
+		// Mat retMask2 = createReturnRedMask(retMask, testD, listeBuffobj);
 		return Tool.getJLabel(frame, retMask);
 	}
 
 	private static String displayAvailablesMask() {
 		WindowManager window = new WindowManager(new JFrame());
-		window.addFilter(new FileTypeFilter(".json", "json File") );
+		window.addFilter(new FileTypeFilter(".json", "json File"));
 		return window.openDocument("Mask");
 	}
 
@@ -132,12 +132,13 @@ public class Mask {
 
 		// Applique des rectangles autour des champs selon des coordonnées bien précises
 		// calculer en dehors de l'application
-		
-		for(Map.Entry m : listCoordonate.entrySet()) {
+
+		for (Map.Entry m : listCoordonate.entrySet()) {
 			List<Integer> values = (List<Integer>) m.getValue();
-			Imgproc.rectangle(mask, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(255,255,255), -1, 8, 0);
+			Imgproc.rectangle(mask, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)),
+					new Scalar(255, 255, 255), -1, 8, 0);
 		}
-		
+
 		// Création d'une nouvelle matrice
 		Mat cropped = new Mat();
 
@@ -145,74 +146,90 @@ public class Mask {
 		dst.copyTo(cropped, mask);
 		return cropped;
 	}
-	
+
 //Mask avc les contours verts
 	public static Mat createReturnMask(Mat image) {
 		// Création d'une matrice tampon ayant les dimensions de l'image
 		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
 
-		
-		for(Map.Entry m : listCoordonate.entrySet()) {
+		for (Map.Entry m : listCoordonate.entrySet()) {
 			List<Integer> values = (List<Integer>) m.getValue();
-			Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0, 255, 0));
+			Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)),
+					new Scalar(0, 255, 0));
 		}
-		
+
 		return image;
 	}
-	
-	public static Mat createReturnRedMask(Mat image, ArrayList<Buffobj> errorA, ArrayList<Buffobj> errorD, ArrayList<Buffobj> lBo) {
+
+	public static Mat createReturnRedMask(Mat image, ArrayList<Buffobj> errorA, ArrayList<Buffobj> errorD,
+			ArrayList<Buffobj> lBo) {
 		// Création d'une matrice tampon ayant les dimensions de l'image
 		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
 
-		if(errorA.isEmpty()) {
-		for(Map.Entry m : listCoordonate.entrySet()) {
+		System.out.println(lBo.size());
+		System.out.println("erreru décalage" +errorD.size());
+		for(Buffobj obj : errorD) {
+			System.out.println(obj);
+		}
+		
+
+		System.out.println("erreru alignement" +errorA.size());
+		for(Buffobj obj : errorA) {
+			System.out.println(obj);
+		}
+		
+		int index = 0;
+		for (Map.Entry m : listCoordonate.entrySet()) {
+			Buffobj obj = lBo.get(index);
 			List<Integer> values = (List<Integer>) m.getValue();
-			Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0,255,0), 2, 1, 0);
+			if(errorD.contains(obj) || errorA.contains(obj)) {
+				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)),
+						new Point(values.get(3), values.get(1)), new Scalar(0, 0, 255), 2, 1, 0);
+			} else {
+				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)),
+						new Scalar(0, 255, 0), 2, 1, 0);
+			}
+			index++;
 		}
-		} else {
-			int count=0;
-			boolean red = false;
-			for(Map.Entry m : listCoordonate.entrySet()) {
-				red= false;
-				List<Integer> values = (List<Integer>) m.getValue();
-				for(Buffobj test : errorA) {
-					if (test.equals(lBo.get(count))){
-						Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0,0,255), 2, 1, 0);
-						red = true;
-					}
-				}
-				count++;
-				if(!red) {
-				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0,255,0), 2, 1, 0);
-				}
-		}
-	}
-		if(errorD.isEmpty()) {
-		for(Map.Entry m : listCoordonate.entrySet()) {
-			List<Integer> values = (List<Integer>) m.getValue();
-			Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0,255,0), 2, 1, 0);
-		}
-		} else {
-			int count=0;
-			boolean red = false;
-			for(Map.Entry m : listCoordonate.entrySet()) {
-				red= false;
-				List<Integer> values = (List<Integer>) m.getValue();
-				for(Buffobj test : errorD) {
-					if (test.equals(lBo.get(count))){
-						Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0,0,255), 2, 1, 0);
-						red = true;
-					}
-				}
-				count++;
-				if(!red) {
-				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)), new Scalar(0,255,0), 2, 1, 0);
-				}
-		}
-	}
 		return image;
 	}
-	
+
+//	private static void colorRed(ArrayList<Buffobj> errorD, Mat image, ArrayList<Buffobj> lBo) {
+//		int count = 0;
+//		boolean red = false;
+//		for (Map.Entry m : listCoordonate.entrySet()) {
+//			red = false;
+//			List<Integer> values = (List<Integer>) m.getValue();
+//			for (Buffobj test : errorD) {
+//				for (Buffobj obj : )
+//				if (test.equals(lBo.get(count))) {
+//					System.out.println(values.get(2)+" " + values.get(0) + " " + values.get(2) + " " + values.get(0));
+//					Imgproc.rectangle(image, new Point(values.get(2), values.get(0)),
+//							new Point(values.get(2), values.get(0)), new Scalar(0, 0, 255), 2, 1, 0);
+//					red = true;
+//					lBo.remove(count);
+//				}
+//			}
+//			count++;
+//			if (!red) {
+//				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)),
+//						new Point(values.get(3), values.get(1)), new Scalar(0, 255, 0), 2, 1, 0);
+//			}
+//		}
+//
+//	}
+//
+//	private static void colorGreen(Mat image, ArrayList<Buffobj> lBo) {
+//		int count = 0;
+//		for (Map.Entry m : listCoordonate.entrySet()) {
+//			for(Buffobj test : lBo) {
+//				if(test.equals(lBo.get((count)))) {
+//					
+//				}
+//			}
+//		}
+//	}
+
 	public static Mat createReturnOneTest(Mat image, ArrayList<Buffobj> error, ArrayList<Buffobj> lBo) {
 		// Création d'une matrice tampon ayant les dimensions de l'image
 		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
@@ -324,7 +341,7 @@ public class Mask {
 			}
 		}
 		// Renvoie la liste contenant tous les champs qui ne passent pas le test
-		//return listeInvalide;
+		// return listeInvalide;
 		return listeInvalideRed; // pr cadre rouge
 	}
 
@@ -385,7 +402,7 @@ public class Mask {
 			if (listBo.get(i).getX() > (xPos + 1)) {
 				listeInvalide.add(listBo.get(i));
 				listeInvalideRed.add(listeBuffobj.get(i)); // pr cadre rouge
-				
+
 			}
 			if (listBo.get(i).getX() < (xPos - 1)) {
 				listeInvalide.add(listBo.get(i));
@@ -395,7 +412,7 @@ public class Mask {
 
 		// Renvoie une liste d'objet Buffobj contenant les champs décaler et donc non
 		// valide
-		//return listeInvalide;
+		// return listeInvalide;
 		return listeInvalideRed; // pr cadre rouge
 	}
 }
