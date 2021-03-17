@@ -147,12 +147,24 @@ public class FranceIdentityDetection extends Detection {
 			// Détermine si les guilloches sont valables ou non.
 			this.setResult((colorsGuilloche > (pixels * 0.07)) && (colorsGuilloche < (pixels * 0.40))
 					&& (couleur < (pixels * 0.3)));
+			borderingImage(src);
 		}
 	}
 
 	@Override
 	public String toString() {
 		return "Carte d'identité française";
+	}
+	
+	public void borderingImage(Mat image) {
+		Scalar test;
+		if (this.getResult()==true) {
+			test = new Scalar( 0, 255, 0);
+		}else {
+			test = new Scalar( 0, 0, 255);
+		}
+		
+		Core.copyMakeBorder( image, image, 20, 20, 20, 20, Core.BORDER_CONSTANT, test);
 	}
 
 }
