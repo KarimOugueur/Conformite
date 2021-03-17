@@ -9,10 +9,7 @@ import org.opencv.imgproc.Imgproc;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
-<<<<<<< Updated upstream
 
-=======
->>>>>>> Stashed changes
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
@@ -26,11 +23,11 @@ public class Tool {
 
     private Tool() {
     }
-    
+
 
     public static BufferedImage scale(BufferedImage src, int w, int h)
     {
-        BufferedImage img = 
+        BufferedImage img =
                 new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
         int x, y;
         int ww = src.getWidth();
@@ -54,91 +51,41 @@ public class Tool {
         frame.setName("Image");
         frame.addMouseListener(new MouseListener() {
 
-<<<<<<< Updated upstream
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				int x=e.getX();
-				int y=e.getY();
-				System.out.println("x = "+x+", y = "+y);
-			}
-
-			@Override
-			public void mousePressed(MouseEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-
-			@Override
-			public void mouseReleased(MouseEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-
-			@Override
-			public void mouseEntered(MouseEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-
-			@Override
-			public void mouseExited(MouseEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-        	
-=======
             @Override
             public void mouseClicked(MouseEvent e) {
-                int x = e.getX();
-                int y = e.getY();
-                System.out.println("x = " + x + ", y = " + y);
+                int x=e.getX();
+                int y=e.getY();
+                System.out.println("x = "+x+", y = "+y);
             }
 
             @Override
             public void mousePressed(MouseEvent e) {
-            // TODO Auto-generated method stub
+                // TODO Auto-generated method stub
+
             }
 
             @Override
             public void mouseReleased(MouseEvent e) {
-            // TODO Auto-generated method stub
+                // TODO Auto-generated method stub
+
             }
 
             @Override
             public void mouseEntered(MouseEvent e) {
-            // TODO Auto-generated method stub
+                // TODO Auto-generated method stub
+
             }
 
             @Override
             public void mouseExited(MouseEvent e) {
-            // TODO Auto-generated method stub
+                // TODO Auto-generated method stub
+
             }
->>>>>>> Stashed changes
+
         });
         return frame;
 
     }
-
-
-    public static BufferedImage scale(BufferedImage src, int w, int h) {
-        BufferedImage img =
-                new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
-        int x, y;
-        int ww = src.getWidth();
-        int hh = src.getHeight();
-        int[] ys = new int[h];
-        for (y = 0; y < h; y++)
-            ys[y] = y * hh / h;
-        for (x = 0; x < w; x++) {
-            int newX = x * ww / w;
-            for (y = 0; y < h; y++) {
-                int col = src.getRGB(newX, ys[y]);
-                img.setRGB(x, y, col);
-            }
-        }
-        return img;
-    }
-
 
     static BufferedImage matToBufferedImage(Mat matrix) throws IOException {
         MatOfByte mob = new MatOfByte();
@@ -175,7 +122,6 @@ public class Tool {
             contenu = sb.toString();
             //create the json object from the string
             JSONObject json = (JSONObject) new JSONObject(contenu).getJSONArray("Document").get(0);
-
 
             //create the resulting map
             List tmp;

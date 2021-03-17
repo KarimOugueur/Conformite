@@ -371,6 +371,7 @@ public class Mask {
 
 					// Teste la couleur du pixel
 
+
 					// si le pixel est noir alors il s'agit de texte
 					if ((pixel & 0x00FFFFFF) == 0 && x > i) {
 						// Permet de trouver la coordonnée x du premier pixel noir

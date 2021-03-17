@@ -1,14 +1,16 @@
 {
   "Document": [
     {
-      "Nom": [188,230,422, 756],
-      "Prénom": [248,290, 422, 756],
-      "Sexe": [320, 353, 422, 444],
-      "Date de naissance" : [315, 351, 820, 1030],
-      "Nationalite": [315, 351, 535, 656],
-      "Date d'expiration": [385, 420, 820, 1030],
-      "carte Number": [512, 543, 422, 682],
-      "type carte": [385,461,422,756]
+      "Nom": [186,222,420, 756],
+      "Prénom": [240, 278, 420, 756],
+      "Sexe": [326, 365, 420, 447],
+      "Date de naissance" : [322, 362, 820, 1042],
+      "Nationalite": [328, 362, 532, 656],
+      "Date d'expiration": [395, 428, 820, 1041],
+      "carte Number": [520, 553, 420, 818],
+      "type carte": [395,471,420,818],
+      "Numéro haut droit": [23,70,774,1041],
+      "Numéro haut gauche": [143,172,49,206]
     }
   ]
 }

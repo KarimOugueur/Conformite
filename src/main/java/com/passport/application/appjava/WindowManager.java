@@ -18,7 +18,7 @@ public class WindowManager implements ActionListener {
 	private final List<String> fileTypeFilterList = new ArrayList();
 	private final JFrame window;
 	private Analyse an;
-	
+
 	public WindowManager() {
 		fileChooser = new JFileChooser();
 		fileChooser.setName("OpenChooser");
@@ -37,7 +37,7 @@ public class WindowManager implements ActionListener {
 		this.an = new Analyse(window);
 
 	}
-	
+
 	public void addFilter(FileTypeFilter filter) {
 		fileChooser.addChoosableFileFilter(filter);
 		fileTypeFilterList.add(filter.getExtension());
@@ -52,7 +52,7 @@ public class WindowManager implements ActionListener {
 		fileTypeFilterList.add(filterJpeg.getExtension());
 		fileTypeFilterList.add(filterPng.getExtension());
 		fileTypeFilterList.add(filterJpg.getExtension());
-		
+
 	}
 
 	@Override
@@ -125,7 +125,7 @@ public class WindowManager implements ActionListener {
 		window.repaint();
 		window.revalidate();
 		window.setVisible(true);
-		
+
 	}
 
 	/**
