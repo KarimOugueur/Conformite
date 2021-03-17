@@ -5,7 +5,7 @@ import javax.swing.*;
 import org.opencv.core.Mat;
 
 import com.guilloches.application.Detection;
-import com.guilloches.application.FranceIdentityDetection;
+import com.guilloches.application.FranceDrivingLicence;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -57,7 +57,7 @@ public class Analyse implements ActionListener {
 
 				} else if (type.equals(AnalyseType.GUILLOCHE)) {
 
-					Detection fid1 = new FranceIdentityDetection(new File(path));
+					Detection fid1 = new FranceDrivingLicence(new File(path));
 					fid1.execution();
 					Mat resultImage = fid1.getMat();
 					source = Tool.getJLabel(source, resultImage);
