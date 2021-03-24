@@ -22,9 +22,7 @@ public abstract class Detection {
 	private String resultPath;
 	File file;
 
-	public Detection() {
-
-	}
+	public Detection() {}
 
 	public Detection(File file) {
 		this.result = false;
