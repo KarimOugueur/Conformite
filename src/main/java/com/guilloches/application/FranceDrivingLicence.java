@@ -111,7 +111,7 @@ public class FranceDrivingLicence extends Detection {
 				}
 			}
 
-			boolean visageCouleur = couleur < (pixels * 0.3);
+			boolean visageCouleur = couleur < (pixels * 0.6);
 			if (visageCouleur) {
 				// Affiche un cadre vert autour du visage détecté si la couleur est correcte
 				Imgproc.rectangle(src, new Point(startX, startY), new Point(endX, endY), new Scalar(0, 255, 0), 3);
@@ -151,7 +151,7 @@ public class FranceDrivingLicence extends Detection {
 
 	@Override
 	public String toString() {
-		return "Carte d'identité française";
+		return "Permis de conduire français";
 	}
 	
 	public void borderingImage(Mat image) {
