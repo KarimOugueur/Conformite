@@ -21,6 +21,7 @@ public class Window extends JFrame {
         this.setJMenuBar(this.menu());
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setVisible(true);
+        /*
         this.addComponentListener(new ComponentAdapter() {
             @Override
             public void componentResized(ComponentEvent e) {
@@ -32,6 +33,7 @@ public class Window extends JFrame {
                  
             }
           });
+          */
     }
 
     public JMenuBar menu() {
