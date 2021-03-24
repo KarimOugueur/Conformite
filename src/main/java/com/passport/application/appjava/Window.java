@@ -15,7 +15,6 @@ public class Window extends JFrame {
 	
     public Window() {
         this.setTitle("Main window");
-        //this.setMinimumSize(new Dimension(600, 400));
         this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
         this.setLocationRelativeTo(null);
         this.setResizable(true);
