@@ -155,16 +155,5 @@ public class FranceIdentityDetection extends Detection {
 	public String toString() {
 		return "Carte d'identité française";
 	}
-	
-	public void borderingImage(Mat image) {
-		Scalar test;
-		if (this.getResult()==true) {
-			test = new Scalar( 0, 255, 0);
-		}else {
-			test = new Scalar( 0, 0, 255);
-		}
-		
-		Core.copyMakeBorder( image, image, 20, 20, 20, 20, Core.BORDER_CONSTANT, test);
-	}
 
 }

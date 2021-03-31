@@ -1,7 +1,9 @@
 package com.guilloches.application;
 
 import org.json.JSONObject;
+import org.opencv.core.Core;
 import org.opencv.core.Mat;
+import org.opencv.core.Scalar;
 
 import com.utilities.Scan;
 import com.utilities.ScanManager;
@@ -90,8 +92,18 @@ public abstract class Detection {
 		return "Carte d'identité française";
 	}
 
-	public Mat getMat(){
+	public Mat getMat() {
 		return this.src;
+	}
+
+	public void borderingImage(Mat image) {
+		Scalar test;
+		if (this.getResult()) {
+			test = new Scalar(0, 255, 0);
+		} else {
+			test = new Scalar(0, 0, 255);
+		}
+		Core.copyMakeBorder(image, image, 20, 20, 20, 20, Core.BORDER_CONSTANT, test);
 	}
 
 }
