@@ -45,6 +45,8 @@ nbdist/
 nbactions.xml
 nb-configuration.xml
 
+.vscode
+
 
 # OS
 .DS_Store
@@ -55,4 +57,7 @@ release.properties
 pom.xml.releaseBackup
 pom.xml.tag
 /bin/
-/.gitignore
+
+uploads/
+
+.factorypath

@@ -3,18 +3,37 @@ package com.passport.application.appjava;
 import org.opencv.core.Core;
 
 import javax.swing.*;
+
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
 
 public class Window extends JFrame {
-
+	
     public Window() {
         this.setTitle("Main window");
-        this.setSize(400, 400);
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
         this.setLocationRelativeTo(null);
+        this.setResizable(true);
         this.setJMenuBar(this.menu());
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setVisible(true);
+        /*
+        this.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+            	if (!e.paramString().startsWith("COMPONENT_RESIZED (-8,-8")) {
+            		Component c = (Component)e.getSource();
+                    // Get new size
+                    c.setSize(new Dimension(500, 400));
+            	}
+                 
+            }
+          });
+          */
     }
 
     public JMenuBar menu() {

@@ -2,6 +2,10 @@ package com.passport.application.appjava;
 
 import javax.swing.*;
 
+import org.opencv.core.Mat;
+
+import com.guilloches.application.Detection;
+import com.guilloches.application.FranceDrivingLicence;
 import com.guilloches.application.FranceIdentityDetection;
 
 import java.awt.event.ActionEvent;
@@ -47,19 +51,33 @@ public class Analyse implements ActionListener {
 	void buttonActionPerformed(AnalyseType type) throws IOException {
 		if (window.getContentPane().getComponentCount() > 0) {
 			JLabel source = (JLabel) window.getContentPane().getComponent(0);
-			window.remove(window.getContentPane().getComponent(0));
+			// window.remove(window.getContentPane().getComponent(0));
 			try {
 				if (type.equals(AnalyseType.COMPLETE)) {
 					System.out.println("Comp");
 
 				} else if (type.equals(AnalyseType.GUILLOCHE)) {
-
-					FranceIdentityDetection fid1 = new FranceIdentityDetection(new File(path));
-					fid1.execution();
-
-					// à changer
-					System.out.println("Piece-: " + fid1.getResult());
-
+					Object[] possibilities = { "Carte d'identité", "Permis de conduire", "Autres" };
+					String typeAnalyse = (String) JOptionPane.showInputDialog(window,
+							"Sélectionnez le type de carte pour analyse des guilloches :", "Sélection du type de carte",
+							JOptionPane.PLAIN_MESSAGE, null, possibilities, "Carte d'identité");
+					Detection detectionGuilloches = null;
+					switch (typeAnalyse) {
+					case "Carte d'identité":
+						detectionGuilloches = new FranceIdentityDetection(new File(path));
+						break;
+					case "Permis de conduire":
+						detectionGuilloches = new FranceDrivingLicence(new File(path));
+						break;
+					default:
+						JOptionPane.showMessageDialog(null,
+								"Type de carte non pris en charge pour analyse des guilloches", "Erreur",
+								JOptionPane.ERROR_MESSAGE);
+						break;
+					}
+					detectionGuilloches.execution();
+					Mat resultImage = detectionGuilloches.getMat();
+					source = Tool.getJLabel(source, resultImage);
 				} else if (type.equals(AnalyseType.MASK)) {
 					System.out.println("Mask");
 					window.add(Mask.run(source));
@@ -75,7 +93,7 @@ public class Analyse implements ActionListener {
 					JOptionPane.ERROR_MESSAGE);
 		}
 	}
-	
+
 	public void setPath(String path) {
 		this.path = path;
 	}
