@@ -1,157 +1,19 @@
 package com.guilloches.application;
 
-import org.opencv.core.*;
-
-import org.opencv.core.Point;
-import org.opencv.imgcodecs.Imgcodecs;
-import org.opencv.imgproc.Imgproc;
-import org.opencv.objdetect.CascadeClassifier;
-
-import com.passport.application.appjava.Tool;
-import com.utilities.*;
-
-import java.awt.*;
 import java.io.File;
-import java.util.ArrayList;
 
 public class FranceDrivingLicence extends Detection {
 
-	public FranceDrivingLicence() {
-		super();
-	}
-
 	public FranceDrivingLicence(File file) {
 		super(file);
-	}
-
-	@Override
-	public void execution() {
-
-		super.execution();
-
-		if (this.getScan() != null) {
-
-			nu.pattern.OpenCV.loadLocally();
-			src = Imgcodecs.imread(ScanManager.path + this.getScan().getPath());
-
-			// Indique la cascade de Haar à utiliser pour reconnaître le visage sur la photo
-			// d'identité.
-			CascadeClassifier classifier = new CascadeClassifier(ScanManager.path + "lbpcascade_frontalface.xml");
-
-			MatOfRect faceDetections = new MatOfRect();
-			classifier.detectMultiScale(src, faceDetections, 1.2, 3);
-
-			// Coin supérieur gauche du visage.
-			int startX = 0;
-			int startY = 0;
-			// Coin inférieur droit du visage.
-			int endX = 0;
-			int endY = 0;
-
-			int size = 0;
-
-			// Récupère le plus grand visage détecté par la cascade de Haar.
-			for (Rect rect : faceDetections.toArray()) {
-				if (rect.width * rect.height > size) {
-					startX = rect.x;
-					startY = rect.y;
-					endX = rect.x + rect.width;
-					endY = rect.y + rect.height;
-					size = rect.width * rect.height;
-				}
-			}
-
-			int width = this.getWidth();
-			int height = this.getHeight();
-
-			int pixels = 0; // Nombre de pixels dans le cadre entourant le visage détecté.
-			int colorsGuilloche = 0; // Nombre de pixels de couleur correspondante à celle des guilloches.
-			int couleur = 0; // Nombre de pixels de couleurs, pour voir si la photo est en couleur.
-
-			ArrayList<Point> guilloches = new ArrayList<Point>();
-
-			// On parcourt le cadre à la recherche des pixels composants les guilloches.
-			for (int col = 0; col < width; col++) {
-
-				for (int row = 0; row < height; row++) {
-
-					// On récupère la couleur du pixel.
-					Color color = this.get(col, row);
-					int r = color.getRed();
-					int g = color.getGreen();
-					int b = color.getBlue();
-
-					// On convertit cette couleur au format HSB (Teinte Saturation Lumière)
-					float[] hsb = new float[3];
-					Color.RGBtoHSB(r, g, b, hsb);
-					float deg = hsb[0] * 360;
-					float sat = hsb[1] * 100;
-					float brightness = hsb[2] * 100;
-
-					this.set(col, row, color);
-					if (col > startX && col < endX) {
-						if (row > startY && row < endY) {
-							pixels++;
-							if (brightness > 10 && sat > 10) {
-								couleur++;
-							}
-							// Si le pixel est de couleur correspondante à celle des guilloches alors on
-							// incrémente "colors" et on affiche un point bleu à son emplacement.
-							if (deg >= 155 && deg < 260 && brightness > 5 && sat > 2) {
-								colorsGuilloche++;
-								guilloches.add(new Point(col, row));
-							}
-							if (brightness > 100)
-								System.err.println("brightness = " + brightness);
-							if (sat > 100)
-								System.err.println("saturation = " + sat);
-						}
-					}
-
-				}
-			}
-
-			boolean visageCouleur = couleur < (pixels * 0.6);
-			if (visageCouleur) {
-				// Affiche un cadre vert autour du visage détecté si la couleur est correcte
-				Imgproc.rectangle(src, new Point(startX, startY), new Point(endX, endY), new Scalar(0, 255, 0), 3);
-			} else {
-				// Affiche un cadre rouge autour du visage détecté s'il est en couleurs
-				Imgproc.rectangle(src, new Point(startX, startY), new Point(endX, endY), new Scalar(0, 0, 255), 3);
-			}
-
-			Scalar couleurGuilloche = null;
-			boolean pixelsGuilloche = (colorsGuilloche > (pixels * 0.05)) && (colorsGuilloche < (pixels * 0.3));
-			if (pixelsGuilloche) {
-				// Guilloches correctes donc vertes
-				couleurGuilloche = new Scalar(0, 255, 0);
-			} else {
-				// Guilloches incorrectes donc rouges
-				couleurGuilloche = new Scalar(0, 0, 255);
-			}
-			for (Point point : guilloches) {
-				Imgproc.rectangle(src, point, point, couleurGuilloche, 1);
-			}
-
-			// Créer le fichier de rendu.
-			String facePath = this.getScan().getPath() + "-faces" + "." + this.getScan().getType();
-			this.getResponse().put("resultPath", facePath);
-			Imgcodecs.imwrite(ScanManager.path + facePath, src);
-			ScanManager.delete(this.getScan().getPath());
-
-			System.out.println("Pixels guilloches : " + colorsGuilloche);
-			System.out.println("Pixels couleur : " + couleur);
-			System.out.println("Pixels total : " + pixels);
-
-			// Détermine si les guilloches sont valables ou non.
-			this.setResult(pixelsGuilloche && visageCouleur);
-			borderingImage(src);
-		}
-	}
-
-	@Override
-	public String toString() {
-		return "Permis de conduire français";
+		minDegGuilloches = 155;
+		maxDegGuilloches = 260;
+		minSatGuilloches = 2;
+		minBrightnessGuilloches = 5;
+		maxCouleurVisage = 0.6;
+		minCouleurGuilloches = 0.05;
+		maxCouleurGuilloches = 0.3;
+		cardType = "Permis de conduire français";
 	}
 
 }
