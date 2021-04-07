@@ -349,18 +349,20 @@ public class Mask {
 	// du masque
 	// avec en entrée la liste des champs à tester
 	public static ArrayList<Buffobj> decalage(ArrayList<Buffobj> listeBuffobj) {
-
 		// Création d'une liste d'objet Buffobj
 		ArrayList<Buffobj> listBo = new ArrayList<>();
-
 		// Boucle la liste en entrée
 		for (Buffobj bo : listeBuffobj) {
-
 			// Variables contenant les dimensions du champs à tester
 			final int xMin = bo.getBufferedImage().getMinX();
 			final int yMin = bo.getBufferedImage().getMinY();
 			final int xMax = xMin + bo.getBufferedImage().getWidth();
 			final int yMax = yMin + bo.getBufferedImage().getHeight();
+
+			System.out.println("zebbbi le xMin =" + xMin);
+			System.out.println("zebbbi le xMax =" + xMax);
+			System.out.println("zebbbi le yMax =" + yMax);
+			System.out.println("zebbbi le yMin =" + yMin);
 
 			// Parcours les pixels du champs à tester pour trouver les pixels noirs
 			// correspondant au texte
@@ -376,6 +378,7 @@ public class Mask {
 					if ((pixel & 0x00FFFFFF) == 0 && x > i) {
 						// Permet de trouver la coordonnée x du premier pixel noir
 						x = i;
+						System.out.println("zebbbi le x =" + x);
 					}
 				}
 			}
@@ -387,6 +390,8 @@ public class Mask {
 			// Ajoute l'objet crée dans une liste
 			listBo.add(bo2);
 		}
+
+
 
 		// Création d'une liste d'objets Buffobj
 		ArrayList<Buffobj> listeInvalide = new ArrayList<>();

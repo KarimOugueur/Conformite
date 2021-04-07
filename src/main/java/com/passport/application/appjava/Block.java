@@ -12,11 +12,10 @@ public class Block {
 		this.leftUp = leftUp;
 		this.rightDown = rightDown;
 	}
-	
+
 	public Point getLeftUp() {
 		return leftUp;
 	}
-	
 	public Point getRightDown() {
 		return rightDown;
 	}

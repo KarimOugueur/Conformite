@@ -27,6 +27,7 @@ public class AppJavaTest {
         Window frame = GuiActionRunner.execute(Window::new);
         window = new FrameFixture(frame);
     }
+
     @Test
     public void AppJavaTestOpen() {
         File file = new File("document/image/dutch_card.jpg");
