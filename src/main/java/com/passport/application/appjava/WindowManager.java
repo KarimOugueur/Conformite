@@ -100,7 +100,7 @@ public class WindowManager implements ActionListener {
 		switch (c) {
 		// Cas ouverture d'un document
 		case "Open":
-			String doc = openDocument("document/image");
+			String doc = openDocument("document/sejour");
 			if (doc != null) {
 				displayImage(doc);
 				an.setPath(retrivesPath());

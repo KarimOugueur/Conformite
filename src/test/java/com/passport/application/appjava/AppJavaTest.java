@@ -1,4 +1,5 @@
 package com.passport.application.appjava;
+
 import org.assertj.swing.edt.FailOnThreadViolationRepaintManager;
 import org.assertj.swing.edt.GuiActionRunner;
 import org.assertj.swing.finder.JOptionPaneFinder;
@@ -15,33 +16,34 @@ import java.io.File;
 
 /**
  * Lancement de l'application
- * @author 
+ * 
+ * @author
  *
  */
 public class AppJavaTest {
 
-    private FrameFixture window;
+	private FrameFixture window;
 
-    /**
-     * 
-     */
-    @BeforeClass
-    public static void setUpOnce() {
-        FailOnThreadViolationRepaintManager.install();
-    }
+	/**
+	 * 
+	 */
+	@BeforeClass
+	public static void setUpOnce() {
+		FailOnThreadViolationRepaintManager.install();
+	}
 
-    @Before
-    public void setUp() {
-        Window frame = GuiActionRunner.execute(Window::new);
-        window = new FrameFixture(frame);
-    }
-    
-    /**
-     * Test de lancement de l'application
-     */
-    @Test
-    public void lancement() {
-    	Assert.assertEquals(AppJava.run(), new Window());
-    }
-    
+	@Before
+	public void setUp() {
+		Window frame = GuiActionRunner.execute(Window::new);
+		window = new FrameFixture(frame);
+	}
+
+	/**
+	 * Test de lancement de l'application
+	 */
+	@Test
+	public void lancement() {
+		Assert.assertEquals(AppJava.run(), new Window());
+	}
+
 }

@@ -3,7 +3,6 @@ package com.passport.application.appjava;
 import javax.swing.*;
 
 import com.guilloches.application.FranceIdentityDetection;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -18,6 +17,7 @@ import java.util.logging.Logger;
  *
  */
 public class Analyse implements ActionListener {
+
 	private final JFrame window;
 	private String path = "";
 
@@ -90,6 +90,7 @@ public class Analyse implements ActionListener {
 						window.revalidate();
 						window.setVisible(true);
 					} 
+					window.add(Mask.run(source));
 				}
 			} catch (Exception e) {
 				e.printStackTrace();
@@ -152,4 +153,5 @@ public class Analyse implements ActionListener {
 	public String getPath() {
 		return path;
 	}
+   
 }

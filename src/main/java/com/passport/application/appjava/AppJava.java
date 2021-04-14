@@ -18,6 +18,7 @@ public class AppJava {
      * @return une fenêtre 
      */
     static Window run() {
+
         return new Window();
     }
 }
