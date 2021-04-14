@@ -18,113 +18,136 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Class Tool
+ * 
+ * @author
+ *
+ */
 public class Tool {
 
-    private Tool() {
-    }
+	private Tool() {
+	}
 
-    public static BufferedImage scale(BufferedImage src, int w, int h) {
-        BufferedImage img =
-                new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
-        int x, y;
-        int ww = src.getWidth();
-        int hh = src.getHeight();
-        int[] ys = new int[h];
-        for (y = 0; y < h; y++)
-            ys[y] = y * hh / h;
-        for (x = 0; x < w; x++) {
-            int newX = x * ww / w;
-            for (y = 0; y < h; y++) {
-                int col = src.getRGB(newX, ys[y]);
-                img.setRGB(x, y, col);
-            }
-        }
-        return img;
-    }
+	/**
+	 * Redimensionner l'image
+	 * 
+	 * @param src : l'image à redimensionner
+	 * @param w   : la largeur
+	 * @param h   : la hauteur
+	 * @return l'image redimensionnée
+	 */
+	public static BufferedImage scale(BufferedImage src, int w, int h) {
+		BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+		int x, y;
+		int ww = src.getWidth();
+		int hh = src.getHeight();
+		int[] ys = new int[h];
+		for (y = 0; y < h; y++)
+			ys[y] = y * hh / h;
+		for (x = 0; x < w; x++) {
+			int newX = x * ww / w;
+			for (y = 0; y < h; y++) {
+				int col = src.getRGB(newX, ys[y]);
+				img.setRGB(x, y, col);
+			}
+		}
+		return img;
+	}
 
+	/**
+	 * fonction permettant de reccupérer un Jlabel à partir d'un mask de document
+	 * d'identité
+	 * 
+	 * @param frame Jlable iamge
+	 * @param mask
+	 * @return Jlabel
+	 * @throws IOException
+	 */
+	static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
+		BufferedImage bufImage = scale(matToBufferedImage(mask), 1080, 720);
+		frame.setIcon(new ImageIcon(bufImage));
+		frame.setName("Image");
+		return frame;
+	}
 
-    /**
-     *  fonction permettant de reccupérer un Jlabel à partir d'un mask de document d'identité
-     * @param frame Jlable iamge
-     * @param mask
-     * @return Jlabel
-     * @throws IOException
-     */
-    static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
-        BufferedImage bufImage = scale(matToBufferedImage(mask), 1080, 720);
-        frame.setIcon(new ImageIcon(bufImage));
-        frame.setName("Image");
-        return frame;
-    }
+	/**
+	 * fonction permettant de convertir une matrice en buffer image
+	 * 
+	 * @param matrix matrice à convertir
+	 * @return buffer image
+	 * @throws IOException
+	 */
+	static BufferedImage matToBufferedImage(Mat matrix) throws IOException {
+		MatOfByte mob = new MatOfByte();
+		Imgcodecs.imencode(".bmp", matrix, mob);
+		return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
+	}
 
-    /**
-     *  fonction permettant de convertir une matrice en buffer image
-     * @param matrix matrice à convertir
-     * @return buffer image
-     * @throws IOException
-     */
-    static BufferedImage matToBufferedImage(Mat matrix) throws IOException {
-        MatOfByte mob = new MatOfByte();
-        Imgcodecs.imencode(".bmp", matrix, mob);
-        return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
-    }
+	/**
+	 * fonction permettant de convertire un buffer image en matrice
+	 * 
+	 * @param image buuferedImage a convertir
+	 * @return matrice d'image
+	 * @throws IOException
+	 */
 
-    /**
-     *  fonction permettant de convertire un buffer image en matrice
-     * @param image buuferedImage  a convertir
-     * @return matrice d'image
-     * @throws IOException
-     */
+	static Mat bufferedImageToMat(BufferedImage image) throws IOException {
+		ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+		ImageIO.write(image, "bmp", byteArrayOutputStream);
+		byteArrayOutputStream.flush();
+		return Imgcodecs.imdecode(new MatOfByte(byteArrayOutputStream.toByteArray()), Imgcodecs.IMREAD_UNCHANGED);
+	}
 
-    static Mat bufferedImageToMat(BufferedImage image) throws IOException {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        ImageIO.write(image, "bmp", byteArrayOutputStream);
-        byteArrayOutputStream.flush();
-        return Imgcodecs.imdecode(new MatOfByte(byteArrayOutputStream.toByteArray()), Imgcodecs.IMREAD_UNCHANGED);
-    }
+	/**
+	 * Convertir une matrice en gris
+	 * 
+	 * @param src : matrice à convertir
+	 * @return la matrice en gris
+	 */
+	static Mat convertMat(Mat src) {
+		Mat out = new Mat(src.rows(), src.cols(), CvType.CV_8UC1);
+		Imgproc.cvtColor(src, out, Imgproc.COLOR_RGB2GRAY);
+		return out;
+	}
 
+	/**
+	 * fonction permettant de lire le fichier json et de retourner une map contenant
+	 * les position de chaque champ
+	 * 
+	 * @param nameFile : le chemin du fichier json (mask en json)
+	 * @return une map content les postions de chaque champ
+	 */
 
-    static Mat convertMat(Mat src) {
-        Mat out = new Mat(src.rows(), src.cols(), CvType.CV_8UC1);
-        Imgproc.cvtColor(src, out, Imgproc.COLOR_RGB2GRAY);
-        return out;
-    }
+	static Map<String, List<Integer>> readJsonFile(String nameFile) {
 
-    /**
-     * fonction permettant de lire le fichier json et de retourner une map contenant les position de chaque champ
-     * @param nameFile : le chemin du fichier json (mask en json)
-     * @return une map content les postions de chaque champ
-     */
+		// read the json file
+		File file = new File(nameFile);
+		String contenu;
+		Map ret = new HashMap();
+		try {
+			BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+			StringBuilder sb = new StringBuilder();
+			while ((contenu = reader.readLine()) != null) {
+				sb.append(contenu.trim());
+			}
 
-    static Map<String, List<Integer>> readJsonFile(String nameFile) {
+			contenu = sb.toString();
+			// create the json object from the string
+			JSONObject json = (JSONObject) new JSONObject(contenu).getJSONArray("Document").get(0);
 
-        //read the json file
-        File file = new File(nameFile);
-        String contenu;
-        Map ret = new HashMap();
-        try {
-            BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
-            StringBuilder sb = new StringBuilder();
-            while ((contenu = reader.readLine()) != null) {
-                sb.append(contenu.trim());
-            }
+			// create the resulting map
+			List tmp;
+			for (String key : json.keySet()) {
+				tmp = new ArrayList();
+				json.getJSONArray(key).iterator().forEachRemaining(tmp::add);
+				ret.put(key, tmp);
 
-            contenu = sb.toString();
-            //create the json object from the string
-            JSONObject json = (JSONObject) new JSONObject(contenu).getJSONArray("Document").get(0);
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 
-            //create the resulting map
-            List tmp;
-            for (String key : json.keySet()) {
-                tmp = new ArrayList();
-                json.getJSONArray(key).iterator().forEachRemaining(tmp::add);
-                ret.put(key, tmp);
-
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        return ret;
-    }
+		return ret;
+	}
 }
