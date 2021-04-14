@@ -17,4 +17,3 @@ public class FranceTitreSejour extends Detection {
 	}
 
 }
-
