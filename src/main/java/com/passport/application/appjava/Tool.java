@@ -9,7 +9,6 @@ import org.opencv.imgproc.Imgproc;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
-
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
@@ -23,11 +22,9 @@ public class Tool {
 
     private Tool() {
     }
-    
 
-    public static BufferedImage scale(BufferedImage src, int w, int h)
-    {
-        BufferedImage img = 
+    public static BufferedImage scale(BufferedImage src, int w, int h) {
+        BufferedImage img =
                 new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
         int x, y;
         int ww = src.getWidth();
@@ -45,53 +42,39 @@ public class Tool {
         return img;
     }
 
+
+    /**
+     *  fonction permettant de reccupérer un Jlabel à partir d'un mask de document d'identité
+     * @param frame Jlable iamge
+     * @param mask
+     * @return Jlabel
+     * @throws IOException
+     */
     static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
         BufferedImage bufImage = scale(matToBufferedImage(mask), 1080, 720);
         frame.setIcon(new ImageIcon(bufImage));
         frame.setName("Image");
-        frame.addMouseListener(new MouseListener() {
-
-			@Override
-			public void mouseClicked(MouseEvent e) {
-				int x=e.getX();
-				int y=e.getY();
-				System.out.println("x = "+x+", y = "+y);
-			}
-
-			@Override
-			public void mousePressed(MouseEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-
-			@Override
-			public void mouseReleased(MouseEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-
-			@Override
-			public void mouseEntered(MouseEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-
-			@Override
-			public void mouseExited(MouseEvent e) {
-				// TODO Auto-generated method stub
-				
-			}
-        	
-        });
         return frame;
-
     }
 
+    /**
+     *  fonction permettant de convertir une matrice en buffer image
+     * @param matrix matrice à convertir
+     * @return buffer image
+     * @throws IOException
+     */
     static BufferedImage matToBufferedImage(Mat matrix) throws IOException {
         MatOfByte mob = new MatOfByte();
         Imgcodecs.imencode(".bmp", matrix, mob);
         return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
     }
+
+    /**
+     *  fonction permettant de convertire un buffer image en matrice
+     * @param image buuferedImage  a convertir
+     * @return matrice d'image
+     * @throws IOException
+     */
 
     static Mat bufferedImageToMat(BufferedImage image) throws IOException {
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -100,13 +83,20 @@ public class Tool {
         return Imgcodecs.imdecode(new MatOfByte(byteArrayOutputStream.toByteArray()), Imgcodecs.IMREAD_UNCHANGED);
     }
 
+
     static Mat convertMat(Mat src) {
         Mat out = new Mat(src.rows(), src.cols(), CvType.CV_8UC1);
         Imgproc.cvtColor(src, out, Imgproc.COLOR_RGB2GRAY);
         return out;
     }
 
-    static Map<String, List<Integer>> readFile(String nameFile) {
+    /**
+     * fonction permettant de lire le fichier json et de retourner une map contenant les position de chaque champ
+     * @param nameFile : le chemin du fichier json (mask en json)
+     * @return une map content les postions de chaque champ
+     */
+
+    static Map<String, List<Integer>> readJsonFile(String nameFile) {
 
         //read the json file
         File file = new File(nameFile);
