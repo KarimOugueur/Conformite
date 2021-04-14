@@ -22,7 +22,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class Analyse implements ActionListener {
-<<<<<<< HEAD
+
 	private final JFrame window;
 
 	private String path = "";
@@ -86,7 +86,7 @@ public class Analyse implements ActionListener {
 	public void setPath(String path) {
 		this.path = path;
 	}
-=======
+
     private final JFrame window;
 
     private String path = "";
@@ -171,5 +171,5 @@ public class Analyse implements ActionListener {
     public void setPath(String path) {
         this.path = path;
     }
->>>>>>> 538b0796755bfabe5f4b6b89a2c97165bc5dbe16
+
 }
