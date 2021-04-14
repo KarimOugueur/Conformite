@@ -84,7 +84,6 @@ public class Tool {
 
         });
         return frame;
-
     }
 
     static BufferedImage matToBufferedImage(Mat matrix) throws IOException {
