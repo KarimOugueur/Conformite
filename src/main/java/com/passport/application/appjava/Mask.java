@@ -16,6 +16,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Classe Masque
+ * 
+ * @author
+ *
+ */
 public class Mask {
 
 	// Définition d'un angle minimum pour le test d'alignement
@@ -25,7 +31,13 @@ public class Mask {
 	private Mask() {
 	}
 
-
+	/**
+	 * Faire des traitement d'analyses sur l'image
+	 * 
+	 * @param source : label source
+	 * @return
+	 * @throws Exception : exception générée
+	 */
 	public static JLabel run(JLabel source) throws Exception {
 
 		JOptionPane popup = new JOptionPane();
@@ -101,10 +113,11 @@ public class Mask {
 		return window.openDocument("Mask");
 	}
 
-
 	/**
-	 * fonction permettant de générer une liste de liste de int contenant les coordonnées des champs
-	 * @param document :  le chemin du document ( pièce identité)
+	 * fonction permettant de générer une liste de liste de int contenant les
+	 * coordonnées des champs
+	 * 
+	 * @param document : le chemin du document ( pièce identité)
 	 * @return une liste de liste de int contenant les coordonnées des champs
 	 */
 
@@ -145,14 +158,14 @@ public class Mask {
 		return cropped;
 	}
 
-
 	/**
 	 *
-	 * @param image matrice d'image
+	 * @param image  matrice d'image
 	 * @param errorA liste d'erreurs d'alignements
 	 * @param errorD liste d'erreurs décalages
-	 * @param lBo liste de buffer d'objet correspondant à chaque champ text
-	 * @return  tous les champs échoués, entouré avec un rectangle rouge ( soit décalage  et alignement)
+	 * @param lBo    liste de buffer d'objet correspondant à chaque champ text
+	 * @return tous les champs échoués, entouré avec un rectangle rouge ( soit
+	 *         décalage et alignement)
 	 */
 	public static Mat createReturnRedMask(Mat image, ArrayList<Buffobj> errorA, ArrayList<Buffobj> errorD,
 			ArrayList<Buffobj> lBo) {
@@ -163,12 +176,12 @@ public class Mask {
 		for (Map.Entry m : listCoordonate.entrySet()) {
 			Buffobj obj = lBo.get(index);
 			List<Integer> values = (List<Integer>) m.getValue();
-			if(errorD.contains(obj) || errorA.contains(obj)) {
+			if (errorD.contains(obj) || errorA.contains(obj)) {
 				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)),
 						new Point(values.get(3), values.get(1)), new Scalar(0, 0, 255), 2, 1, 0);
 			} else {
-				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)),
-						new Scalar(0, 255, 0), 2, 1, 0);
+				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)),
+						new Point(values.get(3), values.get(1)), new Scalar(0, 255, 0), 2, 1, 0);
 			}
 			index++;
 		}
@@ -197,8 +210,10 @@ public class Mask {
 
 	/**
 	 * Fonction permettant de convertir des matrices en BufferedImage
+	 * 
 	 * @param listMat : liste des matrices à convertir
-	 * @return liste de bufferImgade ( chaque bufferedImage correspond à une matrice)
+	 * @return liste de bufferImgade ( chaque bufferedImage correspond à une
+	 *         matrice)
 	 * @throws Exception
 	 */
 	private static ArrayList<Buffobj> matToBuff(ArrayList<Mat> listMat) throws Exception {
@@ -228,7 +243,9 @@ public class Mask {
 
 	/**
 	 * foction pemettant de tester si un champs est incliné
-	 * @param listeBuffobj :  liste buffer d'images ( chaque beffer correspond à un champ)
+	 * 
+	 * @param listeBuffobj : liste buffer d'images ( chaque beffer correspond à un
+	 *                     champ)
 	 * @return
 	 */
 	public static ArrayList<Buffobj> alignement(ArrayList<Buffobj> listeBuffobj) {
@@ -264,10 +281,10 @@ public class Mask {
 		return listeInvalideRed; // pr cadre rouge
 	}
 
-
 	/**
-	 * Fonction pour tester le décalage entre la premiere lettre et le bord gauche du masque,
-	 * avec en entrée la liste des champs à tester
+	 * Fonction pour tester le décalage entre la premiere lettre et le bord gauche
+	 * du masque, avec en entrée la liste des champs à tester
+	 * 
 	 * @param listeBuffobj : listes des buffers dimage correspondant aux champs text
 	 * @return tous les champs décalés
 	 */
@@ -283,7 +300,6 @@ public class Mask {
 			final int xMax = xMin + bo.getBufferedImage().getWidth();
 			final int yMax = yMin + bo.getBufferedImage().getHeight();
 
-
 			// Parcours les pixels du champs à tester pour trouver les pixels noirs
 			// correspondant au texte
 			int x = xMax;
@@ -292,7 +308,6 @@ public class Mask {
 					int pixel = bo.getBufferedImage().getRGB(i, j);
 
 					// Teste la couleur du pixel
-
 
 					// si le pixel est noir alors il s'agit de texte
 					if ((pixel & 0x00FFFFFF) == 0 && x > i) {
