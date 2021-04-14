@@ -10,10 +10,6 @@ import java.util.Map.Entry;
 
 import javax.imageio.ImageIO;
 
-import org.opencv.core.Core;
-import org.opencv.core.Mat;
-import org.opencv.imgcodecs.Imgcodecs;
-
 import org.junit.Assert;
 import org.junit.Test;
 
