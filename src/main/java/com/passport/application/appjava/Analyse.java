@@ -7,6 +7,7 @@ import org.opencv.core.Mat;
 import com.guilloches.application.Detection;
 import com.guilloches.application.FranceDrivingLicence;
 import com.guilloches.application.FranceIdentityDetection;
+import com.guilloches.application.FranceTitreSejour;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -57,7 +58,7 @@ public class Analyse implements ActionListener {
 					System.out.println("Comp");
 
 				} else if (type.equals(AnalyseType.GUILLOCHE)) {
-					Object[] possibilities = { "Carte d'identité", "Permis de conduire", "Autres" };
+					Object[] possibilities = { "Carte d'identité", "Permis de conduire", "Titre de séjour", "Autres" };
 					String typeAnalyse = (String) JOptionPane.showInputDialog(window,
 							"Sélectionnez le type de carte pour analyse des guilloches :", "Sélection du type de carte",
 							JOptionPane.PLAIN_MESSAGE, null, possibilities, "Carte d'identité");
@@ -68,6 +69,9 @@ public class Analyse implements ActionListener {
 						break;
 					case "Permis de conduire":
 						detectionGuilloches = new FranceDrivingLicence(new File(path));
+						break;
+					case "Titre de séjour":
+						detectionGuilloches = new FranceTitreSejour(new File(path));
 						break;
 					default:
 						JOptionPane.showMessageDialog(null,
