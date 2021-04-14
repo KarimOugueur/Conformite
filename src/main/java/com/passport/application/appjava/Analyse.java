@@ -57,11 +57,7 @@ public class Analyse implements ActionListener {
 					FranceIdentityDetection fid1 = new FranceIdentityDetection(new File(path));
 					fid1.execution();
 
-					// à changer
-					System.out.println("Piece-: " + fid1.getResult());
-
 				} else if (type.equals(AnalyseType.MASK)) {
-					System.out.println("Mask");
 					window.add(Mask.run(source));
 				}
 			} catch (Exception e) {
