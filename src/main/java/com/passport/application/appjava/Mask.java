@@ -1,8 +1,8 @@
 package com.passport.application.appjava;
 
 import com.recognition.software.jdeskew.ImageDeskew;
-import org.opencv.core.*;
 import org.opencv.core.Point;
+import org.opencv.core.*;
 import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 
@@ -12,7 +12,6 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -27,29 +26,31 @@ public class Mask {
 	// Définition d'un angle minimum pour le test d'alignement
 	private static final double MINIMUM_DESKEW_THRESHOLD = 0.7;
 	private static Map<String, List<Integer>> listCoordonate;
+	// definition des chemin des mask json
+	private static final String mask_scanne_telephone = "Mask/titreSejour_PourLesImpremantes.json";
+	private static final String mask_scanne_imprimante ="Mask/titreSejour_PourLesImpremantes.json";
+	private static final String mask_carte_neerlandaise ="Mask/Carte_ID_Neerlandaise.json";
 
 	private Mask() {
 	}
 
 	/**
 	 * Faire des traitement d'analyses sur l'image
-	 * 
+	 *
 	 * @param source : label source
 	 * @return
 	 * @throws Exception : exception générée
 	 */
-	public static JLabel run(JLabel source) throws Exception {
+	public static JLabel run(JLabel source, String type) throws Exception {
 
 		JOptionPane popup = new JOptionPane();
 		popup.setName("test");
 		JLabel frame = new JLabel();
 
-		String doc = displayAvailablesMask();
-
-		// Appel de la fonction createCoordinateList
+		// Appel de la fonction displayAvailablesMask
 		// Permet de créer une liste à deux dimensions contenant toutes les coordonnées
 		// nécessaire à la création de masque -> (y-, y+, x-, y+)
-		listCoordonate = createCoordinateList(doc);
+		listCoordonate = displayAvailablesMask(type);
 
 		//
 		Image image = ((ImageIcon) source.getIcon()).getImage();
@@ -107,16 +108,26 @@ public class Mask {
 		return Tool.getJLabel(frame, retMask);
 	}
 
-	private static String displayAvailablesMask() {
-		WindowManager window = new WindowManager(new JFrame());
-		window.addFilter(new FileTypeFilter(".json", "json File"));
-		return window.openDocument("Mask");
+	/**
+	 * fonction permettant de créer la liste de coordonées de cahque masque à partir du type de masque
+	 * @param typeMask : type de masque ( titre de séjour, carte identité neerlandaise
+	 * @return la liste de coordonées du masque
+	 */
+	private static Map<String, List<Integer>> displayAvailablesMask(String typeMask) {
+		switch (typeMask) {
+			case "Scanné avec téléphone":
+				return createCoordinateList(mask_scanne_telephone);
+			case "Scanné avec imprimante":
+				return createCoordinateList(mask_scanne_imprimante);
+			case "Carte d'identité Neerlandaise":
+				return createCoordinateList(mask_carte_neerlandaise);
+		}
+		return  null;
 	}
 
 	/**
 	 * fonction permettant de générer une liste de liste de int contenant les
-	 * coordonnées des champs
-	 * 
+	 * coordonnées des champss
 	 * @param document : le chemin du document ( pièce identité)
 	 * @return une liste de liste de int contenant les coordonnées des champs
 	 */

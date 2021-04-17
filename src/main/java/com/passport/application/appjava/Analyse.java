@@ -1,8 +1,8 @@
 package com.passport.application.appjava;
 
-import javax.swing.*;
-
 import com.guilloches.application.FranceIdentityDetection;
+
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
@@ -67,6 +67,8 @@ public class Analyse implements ActionListener {
 	 * @throws IOException : exception générée
 	 */
 	public void buttonActionPerformed(AnalyseType type) throws IOException {
+
+		JLabel jlabel = null;
 		// Vérification s'il y a déjà un élément sur la fenêtre
 		if (window.getContentPane().getComponentCount() > 0) {
 			// si oui on le supprime
@@ -82,20 +84,39 @@ public class Analyse implements ActionListener {
 					FranceIdentityDetection fid1 = new FranceIdentityDetection(new File(path));
 					fid1.execution();
 				} else if (type.equals(AnalyseType.MASK)) {
-					JLabel jlabel = Mask.run(source);
+
+					Object[] possibilities = {"Carte d'identité Neerlandaise", "Titre de sejour", "Autres"};
+					String typeAnalyse = (String) JOptionPane.showInputDialog(window,
+							"Sélectionnez le type de carte:", "Sélection du type de carte",
+							JOptionPane.PLAIN_MESSAGE, null, possibilities, "Carte d'identité");
+					switch (typeAnalyse) {
+						case "Titre de sejour":
+							Object[] twoPossiblities = {"Scanné avec imprimante", "Scanné avec téléphone "};
+							String typeAnalysetitre = (String) JOptionPane.showInputDialog(window,
+									"Sélectionnez le type de titre de séjour :", "Sélection du type de titre de séjour",
+									JOptionPane.PLAIN_MESSAGE, null, twoPossiblities, " Titre de séjour");
+							jlabel = Mask.run(source, typeAnalysetitre);
+							break;
+						case "Carte d'identité Neerlandaise":
+							jlabel = Mask.run(source, typeAnalyse);
+							break;
+						default:
+							JOptionPane.showMessageDialog(null,
+									"Type de carte non pris en charge pour appliquer un masque ", "Erreur",
+									JOptionPane.ERROR_MESSAGE);
+							break;
+					}
 					if (jlabel != null) {
 						window.add(jlabel);
 						// On met à jour la fenêtre
 						window.repaint();
 						window.revalidate();
 						window.setVisible(true);
-					} 
-					window.add(Mask.run(source));
+					}
 				}
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
-			
 		} else {
 			JOptionPane.showMessageDialog(null, "Message d'erreur : aucun fichier choisi", "Erreur",
 					JOptionPane.ERROR_MESSAGE);

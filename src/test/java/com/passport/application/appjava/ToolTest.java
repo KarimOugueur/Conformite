@@ -20,7 +20,7 @@ public class ToolTest {
 	 * 
 	 * @author DERLON
 	 */
-	@Test
+	/* @Test
 	public void testReadFile() {
 		Boolean res = true;
 		int nbTextCarteNeerlandaise = 8; 
@@ -29,7 +29,7 @@ public class ToolTest {
 		List<Integer> prenom = Arrays.asList(287, 324, 384, 706);
 		List<Integer> nom = Arrays.asList(230, 269, 384, 706);
 		List<Integer> date = Arrays.asList(527, 560, 384, 706);
-		Map<String, List<Integer>> mapFileTest = Map.of("Prénom", prenom, 
+	/*	Map<String, List<Integer>> mapFileTest = Map.of("Prénom", prenom,
                 "Nom", nom, 
                 "Date de naissance", date);
 		
@@ -61,7 +61,8 @@ public class ToolTest {
 		Assert.assertFalse(res);
 		
 	}
-	
+	*/
+
 	/**
 	 * Test de resize des images 
 	 * 
