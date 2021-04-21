@@ -11,6 +11,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -41,7 +42,7 @@ public class Mask {
 	 * @return
 	 * @throws Exception : exception générée
 	 */
-	public static JLabel run(JLabel source, String type) throws Exception {
+	public static JLabel run(JLabel source, String type) {
 
 		JOptionPane popup = new JOptionPane();
 		popup.setName("test");
@@ -227,7 +228,7 @@ public class Mask {
 	 *         matrice)
 	 * @throws Exception
 	 */
-	private static ArrayList<Buffobj> matToBuff(ArrayList<Mat> listMat) throws Exception {
+	private static ArrayList<Buffobj> matToBuff(ArrayList<Mat> listMat) {
 
 		// Création d'e matrice de Bytes
 		MatOfByte mob = new MatOfByte();
@@ -241,7 +242,12 @@ public class Mask {
 			// Conversion des matrices en image puis en Bufferedimage
 			Imgcodecs.imencode(".jpg", mat, mob);
 			byte[] ba = mob.toArray();
-			BufferedImage bi = ImageIO.read(new ByteArrayInputStream(ba));
+			BufferedImage bi = null;
+			try {
+				bi = ImageIO.read(new ByteArrayInputStream(ba));
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
 
 			// Création d'un objet Buffobj(bi) contenant la Bufferedimage créee plus haut
 			Buffobj bo = new Buffobj(bi);

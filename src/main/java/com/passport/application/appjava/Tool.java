@@ -45,7 +45,7 @@ public class Tool {
         return img;
     }
 
-    static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
+    static JLabel getJLabel(JLabel frame, Mat mask) {
         BufferedImage bufImage = scale(matToBufferedImage(mask), 1080, 720);
         frame.setIcon(new ImageIcon(bufImage));
         frame.setName("Image");
@@ -86,10 +86,16 @@ public class Tool {
         return frame;
     }
     
-    static BufferedImage matToBufferedImage(Mat matrix)throws IOException {
+    static BufferedImage matToBufferedImage(Mat matrix) {
         MatOfByte mob=new MatOfByte();
         Imgcodecs.imencode(".bmp", matrix, mob);
-        return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
+		BufferedImage bufferedImage = null;
+		try {
+			bufferedImage = ImageIO.read(new ByteArrayInputStream(mob.toArray()));
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+		return bufferedImage;
     }
 
 	/**
@@ -100,10 +106,14 @@ public class Tool {
 	 * @throws IOException
 	 */
 
-	static Mat bufferedImageToMat(BufferedImage image) throws IOException {
+	static Mat bufferedImageToMat(BufferedImage image) {
 		ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-		ImageIO.write(image, "bmp", byteArrayOutputStream);
+		try {
+			ImageIO.write(image, "bmp", byteArrayOutputStream);
 		byteArrayOutputStream.flush();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 		return Imgcodecs.imdecode(new MatOfByte(byteArrayOutputStream.toByteArray()), Imgcodecs.IMREAD_UNCHANGED);
 	}
 
