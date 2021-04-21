@@ -114,7 +114,7 @@ public class Mask {
 	 * @param typeMask : type de masque ( titre de séjour, carte identité neerlandaise
 	 * @return la liste de coordonées du masque
 	 */
-	private static Map<String, List<Integer>> displayAvailablesMask(String typeMask) {
+	public static Map<String, List<Integer>> displayAvailablesMask(String typeMask) {
 		switch (typeMask) {
 			case "Scanné avec téléphone":
 				return createCoordinateList(mask_scanne_telephone);
@@ -161,6 +161,41 @@ public class Mask {
 			Imgproc.rectangle(mask, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)),
 					new Scalar(255, 255, 255), -1, 8, 0);
 		}
+		// Création d'une nouvelle matrice
+		Mat cropped = new Mat();
+
+		// Applique les filtres et créer une matrice uniquement avec les champs à tester
+		dst.copyTo(cropped, mask);
+		return cropped;
+	}
+
+	/**
+	 * fonction createMask utilisée pour les tests
+	 */
+	public static Mat createMask(Mat image, Map<String, List<Integer>> listeCoord) {
+		// Création d'une matrice tampon ayant les dimensions de l'image
+		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
+
+		// Conversion de l'image en matrice
+		image = Tool.convertMat(image);
+
+		// Application de deux filtres afin de tranformer l'image en noir et blanc et
+		// faire ressortir le texte
+		// les filtres sont appliqués sur la matrice tampon
+		Imgproc.adaptiveThreshold(image, dst, 125, Imgproc.ADAPTIVE_THRESH_MEAN_C, Imgproc.THRESH_BINARY, 11, 12);
+
+		// Création d'une matrice aux mêmes dimensions qui servira de masque
+		Mat mask = new Mat(image.rows(), image.cols(), CvType.CV_8UC1, Scalar.all(0));
+
+		// Applique des rectangles autour des champs selon des coordonnées bien précises
+		// calculer en dehors de l'application
+
+		for (Map.Entry m : listeCoord.entrySet()) {
+			List<Integer> values = (List<Integer>) m.getValue();
+			Imgproc.rectangle(mask, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)),
+					new Scalar(255, 255, 255), -1, 8, 0);
+		}
+
 		// Création d'une nouvelle matrice
 		Mat cropped = new Mat();
 
@@ -219,6 +254,24 @@ public class Mask {
 		return subMats;
 	}
 
+	public static ArrayList<Mat> getSub(Mat src, Map<String, List<Integer>> listeCoord) {
+
+		// Création d'une liste de matrice
+		ArrayList<Mat> subMats = new ArrayList<>();
+
+		// Boucle la liste des coordonnées de chaque champs
+		for (Map.Entry m : listeCoord.entrySet()) {
+			List<Integer> values = (List<Integer>) m.getValue();
+			// Création de matrices selon les coordonnées x,y de chaque champs
+			Mat subMat = src.submat(values.get(0), values.get(1), values.get(2), values.get(3));
+
+			// Ajout de matrice dans la liste créer auparevent
+			subMats.add(subMat);
+		}
+
+		return subMats;
+	}
+
 	/**
 	 * Fonction permettant de convertir des matrices en BufferedImage
 	 *
@@ -227,7 +280,7 @@ public class Mask {
 	 *         matrice)
 	 * @throws Exception
 	 */
-	private static ArrayList<Buffobj> matToBuff(ArrayList<Mat> listMat) {
+	public static ArrayList<Buffobj> matToBuff(ArrayList<Mat> listMat) {
 
 		// Création d'e matrice de Bytes
 		MatOfByte mob = new MatOfByte();
