@@ -7,12 +7,10 @@ import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 import org.opencv.objdetect.CascadeClassifier;
 
-import com.passport.application.appjava.Tool;
 import com.utilities.*;
 
 import java.awt.*;
 import java.io.File;
-import java.util.ArrayList;
 
 public class FranceIdentityDetection extends Detection {
 
@@ -47,11 +45,12 @@ public class FranceIdentityDetection extends Detection {
 			// Coin inférieur droit du visage.
 			int endX = 0;
 			int endY = 0;
-
+			
 			int size = 0;
 
 			// Récupère le plus grand visage détecté par la cascade de Haar.
 			for (Rect rect : faceDetections.toArray()) {
+
 				if (rect.width * rect.height > size) {
 					startX = rect.x;
 					startY = rect.y;
@@ -59,6 +58,11 @@ public class FranceIdentityDetection extends Detection {
 					endY = rect.y + rect.height;
 					size = rect.width * rect.height;
 				}
+
+				// Affiche un cadre rouge autour du visage détecté.
+				Imgproc.rectangle(src, new Point(rect.x, rect.y), new Point(rect.x + rect.width, rect.y + rect.height),
+						new Scalar(0, 0, 255), 3);
+
 			}
 
 			int width = this.getWidth();
@@ -86,52 +90,24 @@ public class FranceIdentityDetection extends Detection {
 					Color.RGBtoHSB(r, g, b, hsb);
 					float deg = hsb[0] * 360;
 					float sat = hsb[1] * 100;
-					float brightness = hsb[2] * 100;
+					float value = hsb[2] * 100;
 
 					this.set(col, row, color);
 					if (col > startX && col < endX) {
 						if (row > startY && row < endY) {
 							pixels++;
 
-							if (brightness > 10 && sat > 10) {
-								couleur++;
-
-							}
 							// Si le pixel est de couleur correspondante à celle des guilloches alors on
 							// incrémente "colors" et on affiche un point bleu à son emplacement.
-							if (deg >= 140 && deg < 300 && brightness > 20 && sat > 5) {
-								colorsGuilloche++;
-								guilloches.add(new Point(col, row));
+							if (deg >= 150 && deg < 210 && value > 20 && sat > 5) {
+								colors++;
+								Imgproc.rectangle(src, new Point(col, row), new Point(col, row), new Scalar(255, 0, 0),
+										1);
 							}
-
-							if (brightness > 100)
-								System.err.println("brightness = " + brightness);
-							if (sat > 100)
-								System.err.println("saturation = " + sat);
 						}
 					}
 
 				}
-			}
-
-			if (couleur < (pixels * 0.3)) {
-				// Affiche un cadre vert autour du visage détecté si la couleur est correcte
-				Imgproc.rectangle(src, new Point(startX, startY), new Point(endX, endY), new Scalar(0, 255, 0), 3);
-			} else {
-				// Affiche un cadre rouge autour du visage détecté s'il est en couleurs
-				Imgproc.rectangle(src, new Point(startX, startY), new Point(endX, endY), new Scalar(0, 0, 255), 3);
-			}
-
-			Scalar couleurGuilloche = null;
-			if ((colorsGuilloche > (pixels * 0.07)) && (colorsGuilloche < (pixels * 0.40))) {
-				// Guilloches correctes donc vertes
-				couleurGuilloche = new Scalar(0, 255, 0);
-			} else {
-				// Guilloches incorrectes donc rouges
-				couleurGuilloche = new Scalar(0, 0, 255);
-			}
-			for (Point point : guilloches) {
-				Imgproc.rectangle(src, point, point, couleurGuilloche, 1);
 			}
 
 			// Créer le fichier de rendu.
@@ -155,7 +131,7 @@ public class FranceIdentityDetection extends Detection {
 	public String toString() {
 		return "Carte d'identité française";
 	}
-	
+
 	public void borderingImage(Mat image) {
 		Scalar test;
 		if (this.getResult()==true) {
@@ -163,7 +139,7 @@ public class FranceIdentityDetection extends Detection {
 		}else {
 			test = new Scalar( 0, 0, 255);
 		}
-		
+
 		Core.copyMakeBorder( image, image, 20, 20, 20, 20, Core.BORDER_CONSTANT, test);
 	}
 

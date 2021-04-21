@@ -1,8 +1,8 @@
 package com.passport.application.appjava;
 
 import com.recognition.software.jdeskew.ImageDeskew;
-import org.opencv.core.*;
 import org.opencv.core.Point;
+import org.opencv.core.*;
 import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 
@@ -12,25 +12,45 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
+/**
+ * Classe Masque
+ * 
+ * @author
+ *
+ */
 public class Mask {
 
 	// Définition d'un angle minimum pour le test d'alignement
 	private static final double MINIMUM_DESKEW_THRESHOLD = 0.7;
+	private static Map<String, List<Integer>> listCoordonate;
+	// definition des chemin des mask json
+	private static final String mask_scanne_telephone = "Mask/titreSejour_PourLesImpremantes.json";
+	private static final String mask_scanne_imprimante ="Mask/titreSejour_PourLesImpremantes.json";
+	private static final String mask_carte_neerlandaise ="Mask/Carte_ID_Neerlandaise.json";
 
 	private Mask() {
 	}
 
-	public static JLabel run(JLabel source) throws Exception {
+	/**
+	 * Faire des traitement d'analyses sur l'image
+	 *
+	 * @param source : label source
+	 * @return
+	 * @throws Exception : exception générée
+	 */
+	public static JLabel run(JLabel source, String type) throws Exception {
 
 		JOptionPane popup = new JOptionPane();
 		popup.setName("test");
 		JLabel frame = new JLabel();
 
-		// Appel de la fonction createCoordinateList
+		// Appel de la fonction displayAvailablesMask
 		// Permet de créer une liste à deux dimensions contenant toutes les coordonnées
 		// nécessaire à la création de masque -> (y-, y+, x-, y+)
-		ArrayList<ArrayList<Integer>> areas = createCoordinateList();
+		listCoordonate = displayAvailablesMask(type);
 
 		//
 		Image image = ((ImageIcon) source.getIcon()).getImage();
@@ -49,7 +69,7 @@ public class Mask {
 
 		// Appel de la fonction getSub permettant de découper le masque pour en extraire
 		// les matrices correspondant à chaque champ
-		ArrayList<Mat> matChamps = getSub(mask, areas);
+		ArrayList<Mat> matChamps = getSub(mask);
 
 		// Appel de la fonction matToBuff
 		// Permet de convertir chaque matrice correspondant aux champs en BufferedImage
@@ -71,9 +91,6 @@ public class Mask {
 		if (!testA.isEmpty()) {
 			JOptionPane.showMessageDialog(popup, "Test D'Alignement échoué, Document non valide !", "Echec",
 					JOptionPane.ERROR_MESSAGE);
-
-			// Affiche le premier champ en erreur
-			return Tool.getJLabel(frame, Tool.bufferedImageToMat(testA.get(0).getBufferedImage()));
 		}
 
 		// Teste si la liste issue du test de Décalage est vide
@@ -81,70 +98,42 @@ public class Mask {
 		if (!testD.isEmpty()) {
 			JOptionPane.showMessageDialog(popup, "Test de Décalage échoué, Document non valide !", "Echec",
 					JOptionPane.ERROR_MESSAGE);
-
-			// Affiche le premier champ en erreur
-			return Tool.getJLabel(frame, Tool.bufferedImageToMat(testD.get(0).getBufferedImage()));
-		}
-		JOptionPane.showMessageDialog(popup, "Tous les tests ont été réalisés avec succes. Le document est valide",
-				"Réussite", JOptionPane.ERROR_MESSAGE);
+		} else
+			JOptionPane.showMessageDialog(popup, "Tous les tests ont été réalisés avec succes. Le document est valide",
+					"Réussite", JOptionPane.ERROR_MESSAGE);
 
 		// Si les résultats des tests sont positifs alors on renvoi
-		return Tool.getJLabel(frame, mask);
+		Mat retMask = createReturnRedMask(matImage, testA, testD, listeBuffobj);
+
+		return Tool.getJLabel(frame, retMask);
 	}
 
-	// Génère une liste de liste de int contenant les coordonnées des champs
-	static ArrayList<ArrayList<Integer>> createCoordinateList() {
-		ArrayList<ArrayList<Integer>> champs = new ArrayList<>();
-		ArrayList<Integer> ca = new ArrayList<>();
-		ca.add(239);
-		ca.add(299);
-		ca.add(1123);
-		ca.add(1395);
-		ArrayList<Integer> name = new ArrayList<>();
-		name.add(328);
-		name.add(383);
-		name.add(560);
-		name.add(1055);
-		ArrayList<Integer> prenom = new ArrayList<>();
-		prenom.add(410);
-		prenom.add(467);
-		prenom.add(560);
-		prenom.add(1055);
-		ArrayList<Integer> sex = new ArrayList<>();
-		sex.add(500);
-		sex.add(547);
-		sex.add(560);
-		sex.add(652);
-		ArrayList<Integer> nationalite = new ArrayList<>();
-		nationalite.add(500);
-		nationalite.add(547);
-		nationalite.add(740);
-		nationalite.add(1055);
-		ArrayList<Integer> dissue = new ArrayList<>();
-		dissue.add(664);
-		dissue.add(718);
-		dissue.add(560);
-		dissue.add(1055);
-		ArrayList<Integer> dexpiry = new ArrayList<>();
-		dexpiry.add(747);
-		dexpiry.add(801);
-		dexpiry.add(560);
-		dexpiry.add(1055);
-		ArrayList<Integer> birth = new ArrayList<>();
-		birth.add(580);
-		birth.add(634);
-		birth.add(560);
-		birth.add(1055);
-		champs.add(ca);
-		champs.add(name);
-		champs.add(prenom);
-		champs.add(sex);
-		champs.add(nationalite);
-		champs.add(dissue);
-		champs.add(dexpiry);
-		champs.add(birth);
+	/**
+	 * fonction permettant de créer la liste de coordonées de cahque masque à partir du type de masque
+	 * @param typeMask : type de masque ( titre de séjour, carte identité neerlandaise
+	 * @return la liste de coordonées du masque
+	 */
+	private static Map<String, List<Integer>> displayAvailablesMask(String typeMask) {
+		switch (typeMask) {
+			case "Scanné avec téléphone":
+				return createCoordinateList(mask_scanne_telephone);
+			case "Scanné avec imprimante":
+				return createCoordinateList(mask_scanne_imprimante);
+			case "Carte d'identité Neerlandaise":
+				return createCoordinateList(mask_carte_neerlandaise);
+		}
+		return  null;
+	}
 
-		return champs;
+	/**
+	 * fonction permettant de générer une liste de liste de int contenant les
+	 * coordonnées des champss
+	 * @param document : le chemin du document ( pièce identité)
+	 * @return une liste de liste de int contenant les coordonnées des champs
+	 */
+
+	static Map<String, List<Integer>> createCoordinateList(String document) {
+		return Tool.readJsonFile(document);
 	}
 
 	// Dessine le masque sur l'image
@@ -165,24 +154,12 @@ public class Mask {
 
 		// Applique des rectangles autour des champs selon des coordonnées bien précises
 		// calculer en dehors de l'application
-		// Code CA
-		Imgproc.rectangle(mask, new Point(1123, 239), new Point(1395, 299), new Scalar(255, 255, 255), -1, 8, 0);
-		// Nom
-		Imgproc.rectangle(mask, new Point(560, 328), new Point(1055, 383), new Scalar(255, 255, 255), -1, 8, 0);
-		// FirstName
-		Imgproc.rectangle(mask, new Point(560, 410), new Point(1055, 467), new Scalar(255, 255, 255), -1, 8, 0);
-		// Sex
-		Imgproc.rectangle(mask, new Point(560, 500), new Point(652, 547), new Scalar(255, 255, 255), -1, 8, 0);
-		// Nationality
-		Imgproc.rectangle(mask, new Point(740, 500), new Point(1055, 547), new Scalar(255, 255, 255), -1, 8, 0);
-		// Date of issue
-		Imgproc.rectangle(mask, new Point(560, 664), new Point(1055, 718), new Scalar(255, 255, 255), -1, 8, 0);
-		// Date of expiry
-		Imgproc.rectangle(mask, new Point(560, 747), new Point(1055, 801), new Scalar(255, 255, 255), -1, 8, 0);
-		// Code
-		Imgproc.rectangle(mask, new Point(561.5, 341), new Point(685.5, 357), new Scalar(255, 255, 255), -1, 8, 0);
-		// Date of birth
-		Imgproc.rectangle(mask, new Point(560, 580), new Point(1055, 634), new Scalar(255, 255, 255), -1, 8, 0);
+
+		for (Map.Entry m : listCoordonate.entrySet()) {
+			List<Integer> values = (List<Integer>) m.getValue();
+			Imgproc.rectangle(mask, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)),
+					new Scalar(255, 255, 255), -1, 8, 0);
+		}
 
 		// Création d'une nouvelle matrice
 		Mat cropped = new Mat();
@@ -192,26 +169,64 @@ public class Mask {
 		return cropped;
 	}
 
+	/**
+	 *
+	 * @param image  matrice d'image
+	 * @param errorA liste d'erreurs d'alignements
+	 * @param errorD liste d'erreurs décalages
+	 * @param lBo    liste de buffer d'objet correspondant à chaque champ text
+	 * @return tous les champs échoués, entouré avec un rectangle rouge ( soit
+	 *         décalage et alignement)
+	 */
+	public static Mat createReturnRedMask(Mat image, ArrayList<Buffobj> errorA, ArrayList<Buffobj> errorD,
+			ArrayList<Buffobj> lBo) {
+		// Création d'une matrice tampon ayant les dimensions de l'image
+		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
+
+		int index = 0;
+		for (Map.Entry m : listCoordonate.entrySet()) {
+			Buffobj obj = lBo.get(index);
+			List<Integer> values = (List<Integer>) m.getValue();
+			if (errorD.contains(obj) || errorA.contains(obj)) {
+				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)),
+						new Point(values.get(3), values.get(1)), new Scalar(0, 0, 255), 2, 1, 0);
+			} else {
+				Imgproc.rectangle(image, new Point(values.get(2), values.get(0)),
+						new Point(values.get(3), values.get(1)), new Scalar(0, 255, 0), 2, 1, 0);
+			}
+			index++;
+		}
+		return image;
+	}
+
 	// Fonction permettant de retourner une liste de matrice correspondant à chaque
 	// champs défini dans le masque depuis la liste des coordonnées
-	public static ArrayList<Mat> getSub(Mat src, ArrayList<ArrayList<Integer>> listeMat) {
+	public static ArrayList<Mat> getSub(Mat src) {
 
 		// Création d'une liste de matrice
 		ArrayList<Mat> subMats = new ArrayList<>();
 
 		// Boucle la liste des coordonnées de chaque champs
-		for (ArrayList<Integer> matChamp : listeMat) {
-
+		for (Map.Entry m : listCoordonate.entrySet()) {
+			List<Integer> values = (List<Integer>) m.getValue();
 			// Création de matrices selon les coordonnées x,y de chaque champs
-			Mat subMat = src.submat(matChamp.get(0), matChamp.get(1), matChamp.get(2), matChamp.get(3));
+			Mat subMat = src.submat(values.get(0), values.get(1), values.get(2), values.get(3));
 
 			// Ajout de matrice dans la liste créer auparevent
 			subMats.add(subMat);
 		}
+
 		return subMats;
 	}
 
-	// Fonction permettant de convertir des matrices en BufferedImage
+	/**
+	 * Fonction permettant de convertir des matrices en BufferedImage
+	 * 
+	 * @param listMat : liste des matrices à convertir
+	 * @return liste de bufferImgade ( chaque bufferedImage correspond à une
+	 *         matrice)
+	 * @throws Exception
+	 */
 	private static ArrayList<Buffobj> matToBuff(ArrayList<Mat> listMat) throws Exception {
 
 		// Création d'e matrice de Bytes
@@ -237,11 +252,18 @@ public class Mask {
 		return listBi;
 	}
 
-	// Fonction pour tester si un champs est incliné
+	/**
+	 * foction pemettant de tester si un champs est incliné
+	 * 
+	 * @param listeBuffobj : liste buffer d'images ( chaque beffer correspond à un
+	 *                     champ)
+	 * @return
+	 */
 	public static ArrayList<Buffobj> alignement(ArrayList<Buffobj> listeBuffobj) {
 
 		// Création d'une liste d'objets Buffobj
 		ArrayList<Buffobj> listeInvalide = new ArrayList<>();
+		ArrayList<Buffobj> listeInvalideRed = new ArrayList<>(); // pr cadre rouge
 
 		// Parcours la liste des objets Buffobj en entrée
 		for (Buffobj bo : listeBuffobj) {
@@ -262,23 +284,27 @@ public class Mask {
 
 				// On ajoute cette objet à la liste invalide
 				listeInvalide.add(bofalse);
+				listeInvalideRed.add(bo); // pr cadre rouge
 			}
 		}
 		// Renvoie la liste contenant tous les champs qui ne passent pas le test
-		return listeInvalide;
+		// return listeInvalide;
+		return listeInvalideRed; // pr cadre rouge
 	}
 
-	// Fonction pour tester le décalage entre la premiere lettre et le bord gauche
-	// du masque
-	// avec en entrée la liste des champs à tester
-	public static ArrayList<Buffobj> decalage(ArrayList<Buffobj> listeBuffobj) {
+	/**
+	 * Fonction pour tester le décalage entre la premiere lettre et le bord gauche
+	 * du masque, avec en entrée la liste des champs à tester
+	 * 
+	 * @param listeBuffobj : listes des buffers dimage correspondant aux champs text
+	 * @return tous les champs décalés
+	 */
 
+	public static ArrayList<Buffobj> decalage(ArrayList<Buffobj> listeBuffobj) {
 		// Création d'une liste d'objet Buffobj
 		ArrayList<Buffobj> listBo = new ArrayList<>();
-
 		// Boucle la liste en entrée
 		for (Buffobj bo : listeBuffobj) {
-
 			// Variables contenant les dimensions du champs à tester
 			final int xMin = bo.getBufferedImage().getMinX();
 			final int yMin = bo.getBufferedImage().getMinY();
@@ -301,17 +327,15 @@ public class Mask {
 					}
 				}
 			}
-
 			// Création d'un objet Buffobj(bi, x) contenant le champ et la coordonnée x du
 			// premier pixel noir
 			Buffobj bo2 = new Buffobj(bo.getBufferedImage(), x);
-
 			// Ajoute l'objet crée dans une liste
 			listBo.add(bo2);
 		}
-
 		// Création d'une liste d'objets Buffobj
 		ArrayList<Buffobj> listeInvalide = new ArrayList<>();
+		ArrayList<Buffobj> listeInvalideRed = new ArrayList<>(); // pr cadre rouge
 
 		// Boucle la liste des Buffobj de la liste biliste
 		// la variable a contient la coordonnée x du premier pixel noir du premier
@@ -323,14 +347,17 @@ public class Mask {
 			// alors ce champ est décallé. Il est donc ajouter à la liste invalide
 			if (listBo.get(i).getX() > (xPos + 1)) {
 				listeInvalide.add(listBo.get(i));
+				listeInvalideRed.add(listeBuffobj.get(i)); // pr cadre rouge
+
 			}
 			if (listBo.get(i).getX() < (xPos - 1)) {
 				listeInvalide.add(listBo.get(i));
+				listeInvalideRed.add(listeBuffobj.get(i)); // pr cadre rouge
 			}
 		}
-
 		// Renvoie une liste d'objet Buffobj contenant les champs décaler et donc non
-		// valide
-		return listeInvalide;
+		// validé
+		// return listeInvalide;
+		return listeInvalideRed; // pr cadre rouge
 	}
 }

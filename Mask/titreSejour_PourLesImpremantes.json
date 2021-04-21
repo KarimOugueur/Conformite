@@ -1,0 +1,18 @@
+{
+  "Document": [
+    {
+      "surnames": [185,224,438, 1041],
+      "forenames": [234, 275, 438, 1041],
+      "sexe": [324, 355, 440, 474],
+      "nationalite": [320, 355, 550, 816],
+      "birth date" : [319, 355, 828, 1041],
+      "valid until": [386, 423, 828, 1041],
+      "personal number": [508, 544, 440, 818],
+      "type of permit": [387,463,440,818],
+      "Numéro haut droit": [26,76,782,1041],
+      "Numéro haut gauche": [136,171,76,234],
+      "Numéro bas droit": [594,640,862,1041]
+
+    }
+  ]
+}

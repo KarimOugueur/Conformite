@@ -8,49 +8,143 @@ import org.opencv.imgproc.Imgproc;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
-
-import java.awt.Dimension;
-import java.awt.Image;
 import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.IOException;
+import java.io.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
+/**
+ * Class Tool
+ *
+ * @author
+ *
+ */
 public class Tool {
-	static Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
-	
-    private Tool() {}
 
-    static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
-        BufferedImage bufImage = matToBufferedImage(mask);
-        frame.setSize(dimension);
-        double widthRatio = ((double) frame.getWidth() / (double) bufImage.getWidth());
-        double heightRatio = ((double) (frame.getHeight() - 90) / (double) bufImage.getHeight());
-        
-        double ratio = Math.min(widthRatio, heightRatio);
-        
-        frame.setIcon(new ImageIcon(bufImage.getScaledInstance((int) (bufImage.getWidth()*ratio),(int) (bufImage.getHeight()*ratio), Image.SCALE_SMOOTH)));
-        frame.setName("Image");
-        return frame;
-    }
-    
-    static BufferedImage matToBufferedImage(Mat matrix)throws IOException {
-        MatOfByte mob=new MatOfByte();
-        Imgcodecs.imencode(".bmp", matrix, mob);
-        return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
-    }
+	private Tool() {
+	}
 
-    static Mat bufferedImageToMat(BufferedImage image) throws IOException {
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        ImageIO.write(image, "bmp", byteArrayOutputStream);
-        byteArrayOutputStream.flush();
-        return Imgcodecs.imdecode(new MatOfByte(byteArrayOutputStream.toByteArray()), Imgcodecs.IMREAD_UNCHANGED);
-    }
+	/**
+	 * Redimensionner l'image
+	 *
+	 * @param src : l'image à redimensionner
+	 * @param w   : la largeur
+	 * @param h   : la hauteur
+	 * @return l'image redimensionnée
+	 */
+	public static BufferedImage scale(BufferedImage src, int w, int h) {
+		BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+		int x, y;
+		int ww = src.getWidth();
+		int hh = src.getHeight();
+		int[] ys = new int[h];
+		for (y = 0; y < h; y++)
+			ys[y] = y * hh / h;
+		for (x = 0; x < w; x++) {
+			int newX = x * ww / w;
+			for (y = 0; y < h; y++) {
+				int col = src.getRGB(newX, ys[y]);
+				img.setRGB(x, y, col);
+			}
+		}
+		return img;
+	}
 
-    static Mat convertMat(Mat src)
-    {
-        Mat out = new Mat(src.rows(),src.cols(), CvType.CV_8UC1);
-        Imgproc.cvtColor(src,out,Imgproc.COLOR_RGB2GRAY);
-        return out;
-    }
+	/**
+	 * fonction permettant de reccupérer un Jlabel à partir d'un mask de document
+	 * d'identité
+	 *
+	 * @param frame Jlable iamge
+	 * @param mask
+	 * @return Jlabel
+	 * @throws IOException
+	 */
+	static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
+		BufferedImage bufImage = scale(matToBufferedImage(mask), 1080, 720);
+		frame.setIcon(new ImageIcon(bufImage));
+		frame.setName("Image");
+		return frame;
+	}
+
+	/**
+	 * fonction permettant de convertir une matrice en buffer image
+	 *
+	 * @param matrix matrice à convertir
+	 * @return buffer image
+	 * @throws IOException
+	 */
+	static BufferedImage matToBufferedImage(Mat matrix) throws IOException {
+		MatOfByte mob = new MatOfByte();
+		Imgcodecs.imencode(".bmp", matrix, mob);
+		return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
+	}
+
+	/**
+	 * fonction permettant de convertire un buffer image en matrice
+	 *
+	 * @param image buuferedImage a convertir
+	 * @return matrice d'image
+	 * @throws IOException
+	 */
+
+	static Mat bufferedImageToMat(BufferedImage image) throws IOException {
+		ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+		ImageIO.write(image, "bmp", byteArrayOutputStream);
+		byteArrayOutputStream.flush();
+		return Imgcodecs.imdecode(new MatOfByte(byteArrayOutputStream.toByteArray()), Imgcodecs.IMREAD_UNCHANGED);
+	}
+
+	/**
+	 * Convertir une matrice en gris
+	 *
+	 * @param src : matrice à convertir
+	 * @return la matrice en gris
+	 */
+	static Mat convertMat(Mat src) {
+		Mat out = new Mat(src.rows(), src.cols(), CvType.CV_8UC1);
+		Imgproc.cvtColor(src, out, Imgproc.COLOR_RGB2GRAY);
+		return out;
+	}
+
+	/**
+	 * fonction permettant de lire le fichier json et de retourner une map contenant
+	 * les position de chaque champ
+	 *
+	 * @param nameFile : le chemin du fichier json (mask en json)
+	 * @return une map content les postions de chaque champ
+	 */
+
+	static Map<String, List<Integer>> readJsonFile(String nameFile) {
+
+		// read the json file
+		File file = new File(nameFile);
+		String contenu;
+		Map ret = new HashMap();
+		try {
+			BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file)));
+			StringBuilder sb = new StringBuilder();
+			while ((contenu = reader.readLine()) != null) {
+				sb.append(contenu.trim());
+			}
+
+			contenu = sb.toString();
+			// create the json object from the string
+			JSONObject json = (JSONObject) new JSONObject(contenu).getJSONArray("Document").get(0);
+
+			// create the resulting map
+			List tmp;
+			for (String key : json.keySet()) {
+				tmp = new ArrayList();
+				json.getJSONArray(key).iterator().forEachRemaining(tmp::add);
+				ret.put(key, tmp);
+
+			}
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+
+		return ret;
+	}
 }
