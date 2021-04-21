@@ -12,8 +12,6 @@ import java.util.logging.Logger;
 
 /**
  * Classe d'analyse qui va lancer la bonne analyse
- * 
- * @author
  *
  */
 public class Analyse implements ActionListener {
@@ -35,7 +33,6 @@ public class Analyse implements ActionListener {
 	 */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
-		System.out.println(evt);
 		try {
 			Object e = evt.getSource();
 			JMenuItem event = (JMenuItem) e;
@@ -78,7 +75,6 @@ public class Analyse implements ActionListener {
 				// ensuite on lance la bonne analyse
 				if (type.equals(AnalyseType.COMPLETE)) {
 					System.out.println("Comp");
-					//////// TODOOOOOOOOO//////////
 
 				} else if (type.equals(AnalyseType.GUILLOCHE)) {
 					FranceIdentityDetection fid1 = new FranceIdentityDetection(new File(path));
