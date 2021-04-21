@@ -88,14 +88,6 @@ public class WindowTest {
 		menu.getAccessibleContext().setAccessibleDescription("Control the content");
 		menuBar.add(menu);
 
-		// Choix d'analyse complète
-		menuItem = new JMenuItem("Analyse complète", KeyEvent.VK_T);
-		menuItem.setName(AnalyseType.COMPLETE.toString());
-		menuItem.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_3, InputEvent.ALT_DOWN_MASK));
-		menuItem.getAccessibleContext().setAccessibleDescription("Démarre une analyse complète");
-		menuItem.addActionListener(WindowM);
-		menu.add(menuItem);
-
 		// Choix d'analyse avec masque
 		menuItem = new JMenuItem("Analyse avec masque", KeyEvent.VK_T);
 		menuItem.setName(AnalyseType.MASK.toString());

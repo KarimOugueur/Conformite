@@ -344,9 +344,6 @@ public class Mask {
 			// Test si l'angle est supérieur ou inférieur à la variable défini au début
 			if ((angle > MINIMUM_DESKEW_THRESHOLD || angle < -(MINIMUM_DESKEW_THRESHOLD))) {
 
-				System.out.println(angle);
-				System.out.println(bo);
-
 				// Si l'angle est différent alors on créer un objet Buffobj(bi, angle) avec
 				// l'image et la valeur de l'angle
 				Buffobj bofalse = new Buffobj(bo.getBufferedImage(), angle);
@@ -356,8 +353,6 @@ public class Mask {
 				listeInvalideRed.add(bo); // pr cadre rouge
 			}
 		}
-
-		System.out.println("Erreur alignement " + listeInvalideRed.size());
 
 		// Renvoie la liste contenant tous les champs qui ne passent pas le test
 		// return listeInvalide;
@@ -398,10 +393,7 @@ public class Mask {
 					}
 				}
 			}
-
-			System.out.println(bo);
-			System.out.println(x);
-
+			
 			// Création d'un objet Buffobj(bi, x) contenant le champ et la coordonnée x du
 			// premier pixel noir
 			Buffobj bo2 = new Buffobj(bo.getBufferedImage(), x);
@@ -430,9 +422,6 @@ public class Mask {
 				listeInvalideRed.add(listeBuffobj.get(i)); // pr cadre rouge
 			}
 		}
-
-		System.out.println("Erreur decalage " + listeInvalideRed.size());
-
 		// Renvoie une liste d'objet Buffobj contenant les champs décaler et donc non
 		// validé
 		// return listeInvalide;

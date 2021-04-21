@@ -30,19 +30,6 @@ public class AnalyseTest {
 		frame = GuiActionRunner.execute(Window::new);
 		window = new FrameFixture(frame);
 	}
-
-	/**
-	 * Test constructeur, setter et getter
-	 * @author
-	 */
-	@Test
-	public void tests() {
-//		Analyse analyse = new Analyse(frame);
-//		Assert.assertEquals(analyse.getPath(), "");
-//		Assert.assertEquals(analyse.getWindow(), frame);
-//		analyse.setPath("test");
-//		Assert.assertEquals(analyse.getPath(), "test");
-	}
 	
 	/**
 	 * Test equals
@@ -76,26 +63,6 @@ public class AnalyseTest {
         frame.pressKey(VK_ENTER);
 	}
 	
-	/**
-	 * Test d'analyse complète
-	 * @author
-	 */
-//	@Test
-//	public void testAnalyseComplete() {
-//		File file = new File("document/image/dutch_card.jpg");
-//        window.menuItem("Open").click();
-//        window.fileChooser("OpenChooser").setCurrentDirectory(file);
-//        window.fileChooser("OpenChooser").selectFile(file);
-//        window.fileChooser("OpenChooser").approve();
-//        window.menuItem(AnalyseType.MASK
-//        		.toString()).click();
-//        window.fileChooser().selectFile(new File("Mask/Carte_ID_Neerlandaise.json"));
-//        window.fileChooser().approve();
-//        JOptionPaneFixture frame = JOptionPaneFinder.findOptionPane().using(window.robot());
-//        frame.pressKey(VK_ENTER);
-//        window.menuItem("Close").click();
-//	}
-
 	/**
 	 * Test d'analyse Guilloches
 	 * 

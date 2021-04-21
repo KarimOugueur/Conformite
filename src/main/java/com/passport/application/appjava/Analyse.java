@@ -53,9 +53,7 @@ public class Analyse implements ActionListener {
 		if (window.getContentPane().getComponentCount() > 0) {
 			JLabel source = (JLabel) window.getContentPane().getComponent(0);
 			// ensuite on lance la bonne analyse
-			if (type.equals(AnalyseType.COMPLETE)) {
-				System.out.println("Comp");
-			} else if (type.equals(AnalyseType.GUILLOCHE)) {
+			if (type.equals(AnalyseType.GUILLOCHE)) {
 				Object[] possibilities = { "Carte d'identité", "Permis de conduire", "Titre de séjour", "Autres" };
 				String typeAnalyse = (String) JOptionPane.showInputDialog(window,
 						"Sélectionnez le type de carte pour analyse des guilloches :", "Sélection du type de carte",
@@ -87,20 +85,20 @@ public class Analyse implements ActionListener {
 						"Sélection du type de carte", JOptionPane.PLAIN_MESSAGE, null, possibilities,
 						"Carte d'identité");
 				switch (typeAnalyse) {
-					case "Titre de sejour":
-						Object[] twoPossiblities = {"Scanné avec imprimante", "Scanné avec téléphone"};
-						String typeAnalysetitre = (String) JOptionPane.showInputDialog(window,
-								"Sélectionnez le type de titre de séjour :", "Sélection du type de titre de séjour",
-								JOptionPane.PLAIN_MESSAGE, null, twoPossiblities, " Titre de séjour");
-						source = Mask.run(source, typeAnalysetitre);
-						break;
-					case "Carte d'identité Neerlandaise":
-						source = Mask.run(source, typeAnalyse);
-						break;
-					default:
-						JOptionPane.showMessageDialog(null, "Type de carte non pris en charge pour appliquer un masque ",
-								"Erreur", JOptionPane.ERROR_MESSAGE);
-						break;
+				case "Titre de sejour":
+					Object[] twoPossiblities = { "Scanné avec imprimante", "Scanné avec téléphone" };
+					String typeAnalysetitre = (String) JOptionPane.showInputDialog(window,
+							"Sélectionnez le type de titre de séjour :", "Sélection du type de titre de séjour",
+							JOptionPane.PLAIN_MESSAGE, null, twoPossiblities, " Titre de séjour");
+					source = Mask.run(source, typeAnalysetitre);
+					break;
+				case "Carte d'identité Neerlandaise":
+					source = Mask.run(source, typeAnalyse);
+					break;
+				default:
+					JOptionPane.showMessageDialog(null, "Type de carte non pris en charge pour appliquer un masque ",
+							"Erreur", JOptionPane.ERROR_MESSAGE);
+					break;
 				}
 				window.remove(window.getContentPane().getComponent(0));
 				window.add(source);
