@@ -26,7 +26,7 @@ public class TestDutchCard {
 	private File file;
 
 	/**
-	 * 
+	 * Fonction déclenchée avant toutes les autres
 	 */
 	@BeforeClass
 	public static void setUpOnce() {
@@ -96,8 +96,7 @@ public class TestDutchCard {
 		window.fileChooser("OpenChooser").selectFile(file);
 		window.fileChooser("OpenChooser").approve();
 		window.menuItem(AnalyseType.MASK.toString()).click();
-		window.fileChooser().selectFile(new File("Mask/Carte_ID_Neerlandaise.json"));
-		window.fileChooser().approve();
+		window.dialog().click();
 		JOptionPaneFixture frameBis = JOptionPaneFinder.findOptionPane().using(window.robot());
 		frameBis.pressKey(VK_ENTER);
 	}
