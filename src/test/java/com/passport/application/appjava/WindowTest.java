@@ -11,6 +11,9 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
+import Interface.Window;
+import Interface.WindowManager;
+
 /**
  * Classe de tests unitaires Window
  * @author JOUVIN

@@ -1,4 +1,4 @@
-package com.passport.application.appjava;
+package Interface;
 
 import java.io.File;
 import javax.swing.filechooser.FileFilter;

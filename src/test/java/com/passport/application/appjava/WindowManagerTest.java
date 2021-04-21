@@ -5,6 +5,10 @@ import java.util.List;
 import org.junit.Assert;
 import org.junit.Test;
 
+import Interface.FileTypeFilter;
+import Interface.Window;
+import Interface.WindowManager;
+
 /**
  * Classe de tests unitaires WindowManager
  * 

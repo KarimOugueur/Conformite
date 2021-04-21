@@ -12,6 +12,9 @@ import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import Interface.AppJava;
+import Interface.Window;
+
 import java.io.File;
 
 /**

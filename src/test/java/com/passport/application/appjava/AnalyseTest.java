@@ -12,10 +12,12 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
+import Interface.Window;
+
 /**
  * Test unitaire classe Analyse
  * 
- * @author JOUVIN
+ * @author
  *
  */
 public class AnalyseTest {
@@ -30,9 +32,8 @@ public class AnalyseTest {
 	}
 
 	/**
-	 * Test constructeur, setter et getters
-	 * 
-	 * @author JOUVIN
+	 * Test constructeur, setter et getter
+	 * @author
 	 */
 	@Test
 	public void tests() {
@@ -46,7 +47,7 @@ public class AnalyseTest {
 	/**
 	 * Test equals
 	 * 
-	 * @author JOUVIN
+	 * @author
 	 */
 	@Test
 	public void testEquals() {
@@ -58,7 +59,7 @@ public class AnalyseTest {
 	/**
 	 * Test d'analyse masque
 	 * 
-	 * @author JOUVIN
+	 * @author
 	 */
 	@Test
 	public void testAnalyseMasque() {
@@ -77,8 +78,7 @@ public class AnalyseTest {
 	
 	/**
 	 * Test d'analyse complète
-	 * 
-	 * @author JOUVIN
+	 * @author
 	 */
 //	@Test
 //	public void testAnalyseComplete() {
@@ -99,7 +99,7 @@ public class AnalyseTest {
 	/**
 	 * Test d'analyse Guilloches
 	 * 
-	 * @author JOUVIN
+	 * @author
 	 */
 	//@Test
 //	public void testAnalyseGuilloches() {

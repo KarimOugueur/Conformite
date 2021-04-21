@@ -1,4 +1,4 @@
-package com.passport.application.appjava;
+package Interface;
 /**
  * Classe de lancement de l'application
  * @author 
@@ -17,7 +17,7 @@ public class AppJava {
      * Chargement d'une nouvelle fenêtre
      * @return une fenêtre 
      */
-    static Window run() {
+    public static Window run() {
 
         return new Window();
     }

@@ -12,6 +12,8 @@ import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import Interface.Window;
+
 /**
  * Test class for Dutch Card
  * 
