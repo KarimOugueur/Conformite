@@ -9,9 +9,6 @@ import org.opencv.imgproc.Imgproc;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
-
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 import java.awt.Dimension;
 import java.awt.image.BufferedImage;
 import java.io.*;
@@ -19,12 +16,23 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
+/**
+ * Classe Tool : utilitaire pour les classes Mask et les classes de détection
+ * @author 
+ *
+ */
 public class Tool {
 	static Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
 	
     private Tool() {}
 
+    /**
+     * 
+     * @param src : l'image source
+     * @param w : la largeur de redimensionnement
+     * @param h : la hauteur de redimensionnement
+     * @return l'image redimensionner
+     */
     public static BufferedImage scale(BufferedImage src, int w, int h)
     {
         BufferedImage img =
@@ -45,44 +53,16 @@ public class Tool {
         return img;
     }
 
+    /**
+     * Retourne le Jlabel 
+     * @param frame : JLabel de départ
+     * @param mask : matrice convertie en BufferedImage
+     * @return le nouveau JLabel
+     */
     static JLabel getJLabel(JLabel frame, Mat mask) {
         BufferedImage bufImage = scale(matToBufferedImage(mask), 1080, 720);
         frame.setIcon(new ImageIcon(bufImage));
         frame.setName("Image");
-        frame.addMouseListener(new MouseListener() {
-
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                int x=e.getX();
-                int y=e.getY();
-                System.out.println("x = "+x+", y = "+y);
-            }
-
-            @Override
-            public void mousePressed(MouseEvent e) {
-                // TODO Auto-generated method stub
-
-            }
-
-            @Override
-            public void mouseReleased(MouseEvent e) {
-                // TODO Auto-generated method stub
-
-            }
-
-            @Override
-            public void mouseEntered(MouseEvent e) {
-                // TODO Auto-generated method stub
-
-            }
-
-            @Override
-            public void mouseExited(MouseEvent e) {
-                // TODO Auto-generated method stub
-
-            }
-
-        });
         return frame;
     }
     
