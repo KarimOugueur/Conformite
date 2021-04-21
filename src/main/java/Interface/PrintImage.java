@@ -1,7 +1,9 @@
-package com.passport.application.appjava;
+package Interface;
 
 import org.opencv.core.Mat;
 import org.opencv.imgcodecs.Imgcodecs;
+
+import com.passport.application.appjava.Tool;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;

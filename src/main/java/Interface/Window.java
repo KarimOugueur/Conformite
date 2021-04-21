@@ -1,6 +1,8 @@
-package com.passport.application.appjava;
+package Interface;
 
 import org.opencv.core.Core;
+
+import com.passport.application.appjava.AnalyseType;
 
 import javax.swing.*;
 import java.awt.event.InputEvent;

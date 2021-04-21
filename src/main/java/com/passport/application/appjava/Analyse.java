@@ -4,6 +4,9 @@ import com.guilloches.application.Detection;
 import com.guilloches.application.FranceDrivingLicence;
 import com.guilloches.application.FranceIdentityDetection;
 import com.guilloches.application.FranceTitreSejour;
+
+import Interface.PrintImage;
+
 import org.opencv.core.Mat;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -65,7 +68,7 @@ public class Analyse implements ActionListener {
 	 * @param type : type d'analyse a effectuer
 	 * @throws IOException : exception générée
 	 */
-	void buttonActionPerformed(AnalyseType type) throws IOException {
+	public void buttonActionPerformed(AnalyseType type) throws IOException {
 		// Vérification s'il y a déjà un élément sur la fenêtre
 		if (window.getContentPane().getComponentCount() > 0) {
 			JLabel source = (JLabel) window.getContentPane().getComponent(0);

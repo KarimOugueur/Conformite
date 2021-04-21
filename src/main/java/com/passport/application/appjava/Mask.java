@@ -29,8 +29,10 @@ public class Mask {
 	private static Map<String, List<Integer>> listCoordonate;
 	// definition des chemin des mask json
 	private static final String mask_scanne_telephone = "Mask/TitreSejour_scannerAvecTelephone.json";
-	private static final String mask_scanne_imprimante ="Mask/titreSejour_PourLesImpremantes.json";
-	private static final String mask_carte_neerlandaise ="Mask/Carte_ID_Neerlandaise.json";
+	private static final String mask_scanne_imprimante = "Mask/titreSejour_PourLesImpremantes.json";
+	private static final String mask_carte_neerlandaise = "Mask/Carte_ID_Neerlandaise.json";
+	
+	public static boolean hasBeenAnalizing = false;
 
 	private Mask() {
 	}
@@ -53,7 +55,7 @@ public class Mask {
 		// nécessaire à la création de masque -> (y-, y+, x-, y+)
 		listCoordonate = displayAvailablesMask(type);
 
-		//
+		// L'image est transformée en icon
 		Image image = ((ImageIcon) source.getIcon()).getImage();
 
 		// Création d'un objet BufferedImage depuis l'image uploadé afin d'en extraire
@@ -99,36 +101,44 @@ public class Mask {
 		if (!testD.isEmpty()) {
 			JOptionPane.showMessageDialog(popup, "Test de Décalage échoué, Document non valide !", "Echec",
 					JOptionPane.ERROR_MESSAGE);
-		} else
+		}
+
+		// Il n'y a pas d'erreurs
+		if (testD.isEmpty() && testA.isEmpty()) {
 			JOptionPane.showMessageDialog(popup, "Tous les tests ont été réalisés avec succes. Le document est valide",
 					"Réussite", JOptionPane.ERROR_MESSAGE);
-
+		}
 		// Si les résultats des tests sont positifs alors on renvoi
 		Mat retMask = createReturnRedMask(matImage, testA, testD, listeBuffobj);
+		hasBeenAnalizing = true;
 
 		return Tool.getJLabel(frame, retMask);
 	}
 
 	/**
-	 * fonction permettant de créer la liste de coordonées de cahque masque à partir du type de masque
-	 * @param typeMask : type de masque ( titre de séjour, carte identité neerlandaise
+	 * fonction permettant de créer la liste de coordonées de cahque masque à partir
+	 * du type de masque
+	 * 
+	 * @param typeMask : type de masque ( titre de séjour, carte identité
+	 *                 neerlandaise
 	 * @return la liste de coordonées du masque
 	 */
 	private static Map<String, List<Integer>> displayAvailablesMask(String typeMask) {
 		switch (typeMask) {
-			case "Scanné avec téléphone":
-				return createCoordinateList(mask_scanne_telephone);
-			case "Scanné avec imprimante":
-				return createCoordinateList(mask_scanne_imprimante);
-			case "Carte d'identité Neerlandaise":
-				return createCoordinateList(mask_carte_neerlandaise);
+		case "Scanné avec téléphone":
+			return createCoordinateList(mask_scanne_telephone);
+		case "Scanné avec imprimante":
+			return createCoordinateList(mask_scanne_imprimante);
+		case "Carte d'identité Neerlandaise":
+			return createCoordinateList(mask_carte_neerlandaise);
 		}
-		return  null;
+		return null;
 	}
 
 	/**
 	 * fonction permettant de générer une liste de liste de int contenant les
 	 * coordonnées des champss
+	 * 
 	 * @param document : le chemin du document ( pièce identité)
 	 * @return une liste de liste de int contenant les coordonnées des champs
 	 */
@@ -179,7 +189,7 @@ public class Mask {
 	 *         décalage et alignement)
 	 */
 	public static Mat createReturnRedMask(Mat image, ArrayList<Buffobj> errorA, ArrayList<Buffobj> errorD,
-										  ArrayList<Buffobj> lBo) {
+			ArrayList<Buffobj> lBo) {
 		// Création d'une matrice tampon ayant les dimensions de l'image
 		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
 
@@ -283,6 +293,9 @@ public class Mask {
 			// Test si l'angle est supérieur ou inférieur à la variable défini au début
 			if ((angle > MINIMUM_DESKEW_THRESHOLD || angle < -(MINIMUM_DESKEW_THRESHOLD))) {
 
+				System.out.println(angle);
+				System.out.println(bo);
+
 				// Si l'angle est différent alors on créer un objet Buffobj(bi, angle) avec
 				// l'image et la valeur de l'angle
 				Buffobj bofalse = new Buffobj(bo.getBufferedImage(), angle);
@@ -292,6 +305,9 @@ public class Mask {
 				listeInvalideRed.add(bo); // pr cadre rouge
 			}
 		}
+
+		System.out.println("Erreur alignement " + listeInvalideRed.size());
+
 		// Renvoie la liste contenant tous les champs qui ne passent pas le test
 		// return listeInvalide;
 		return listeInvalideRed; // pr cadre rouge
@@ -324,7 +340,6 @@ public class Mask {
 					int pixel = bo.getBufferedImage().getRGB(i, j);
 
 					// Teste la couleur du pixel
-
 					// si le pixel est noir alors il s'agit de texte
 					if ((pixel & 0x00FFFFFF) == 0 && x > i) {
 						// Permet de trouver la coordonnée x du premier pixel noir
@@ -332,6 +347,10 @@ public class Mask {
 					}
 				}
 			}
+
+			System.out.println(bo);
+			System.out.println(x);
+
 			// Création d'un objet Buffobj(bi, x) contenant le champ et la coordonnée x du
 			// premier pixel noir
 			Buffobj bo2 = new Buffobj(bo.getBufferedImage(), x);
@@ -360,6 +379,9 @@ public class Mask {
 				listeInvalideRed.add(listeBuffobj.get(i)); // pr cadre rouge
 			}
 		}
+
+		System.out.println("Erreur decalage " + listeInvalideRed.size());
+
 		// Renvoie une liste d'objet Buffobj contenant les champs décaler et donc non
 		// validé
 		// return listeInvalide;

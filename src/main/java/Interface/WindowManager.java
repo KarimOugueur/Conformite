@@ -1,6 +1,9 @@
-package com.passport.application.appjava;
+package Interface;
 
 import javax.swing.*;
+
+import com.passport.application.appjava.Analyse;
+import com.passport.application.appjava.AnalyseType;
 
 import java.awt.Dimension;
 import java.awt.Image;

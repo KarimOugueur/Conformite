@@ -6,6 +6,8 @@ import org.junit.Assert;
 import org.junit.Before;
 import org.junit.Test;
 
+import Interface.FileTypeFilter;
+
 /**
  * Classe de tests unitaires FileTypeFilter
  * @author JOUVIN

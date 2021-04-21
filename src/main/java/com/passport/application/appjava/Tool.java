@@ -59,7 +59,7 @@ public class Tool {
      * @param mask : matrice convertie en BufferedImage
      * @return le nouveau JLabel
      */
-    static JLabel getJLabel(JLabel frame, Mat mask) {
+    public static JLabel getJLabel(JLabel frame, Mat mask) {
         BufferedImage bufImage = scale(matToBufferedImage(mask), 1080, 720);
         frame.setIcon(new ImageIcon(bufImage));
         frame.setName("Image");
