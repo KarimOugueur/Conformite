@@ -17,7 +17,7 @@ import java.util.Map;
 
 /**
  * Classe Masque
- * 
+ *
  * @author
  *
  */
@@ -179,7 +179,7 @@ public class Mask {
 	 *         décalage et alignement)
 	 */
 	public static Mat createReturnRedMask(Mat image, ArrayList<Buffobj> errorA, ArrayList<Buffobj> errorD,
-			ArrayList<Buffobj> lBo) {
+										  ArrayList<Buffobj> lBo) {
 		// Création d'une matrice tampon ayant les dimensions de l'image
 		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
 
@@ -221,7 +221,7 @@ public class Mask {
 
 	/**
 	 * Fonction permettant de convertir des matrices en BufferedImage
-	 * 
+	 *
 	 * @param listMat : liste des matrices à convertir
 	 * @return liste de bufferImgade ( chaque bufferedImage correspond à une
 	 *         matrice)
@@ -254,7 +254,7 @@ public class Mask {
 
 	/**
 	 * foction pemettant de tester si un champs est incliné
-	 * 
+	 *
 	 * @param listeBuffobj : liste buffer d'images ( chaque beffer correspond à un
 	 *                     champ)
 	 * @return
@@ -295,7 +295,7 @@ public class Mask {
 	/**
 	 * Fonction pour tester le décalage entre la premiere lettre et le bord gauche
 	 * du masque, avec en entrée la liste des champs à tester
-	 * 
+	 *
 	 * @param listeBuffobj : listes des buffers dimage correspondant aux champs text
 	 * @return tous les champs décalés
 	 */
