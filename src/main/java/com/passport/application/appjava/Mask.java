@@ -28,7 +28,7 @@ public class Mask {
 	private static final double MINIMUM_DESKEW_THRESHOLD = 0.7;
 	private static Map<String, List<Integer>> listCoordonate;
 	// definition des chemin des mask json
-	private static final String mask_scanne_telephone = "Mask/titreSejour_PourLesImpremantes.json";
+	private static final String mask_scanne_telephone = "Mask/TitreSejour_scannerAvecTelephone.json";
 	private static final String mask_scanne_imprimante ="Mask/titreSejour_PourLesImpremantes.json";
 	private static final String mask_carte_neerlandaise ="Mask/Carte_ID_Neerlandaise.json";
 
@@ -161,7 +161,6 @@ public class Mask {
 			Imgproc.rectangle(mask, new Point(values.get(2), values.get(0)), new Point(values.get(3), values.get(1)),
 					new Scalar(255, 255, 255), -1, 8, 0);
 		}
-
 		// Création d'une nouvelle matrice
 		Mat cropped = new Mat();
 
