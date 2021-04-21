@@ -1,5 +1,6 @@
 package com.passport.application.appjava;
 
+import Interface.PrintImage;
 import com.guilloches.application.Detection;
 import com.guilloches.application.FranceDrivingLicence;
 import com.guilloches.application.FranceIdentityDetection;
@@ -47,7 +48,7 @@ public class Analyse implements ActionListener {
 		}
 	}
 
-	void buttonActionPerformed(AnalyseType type) throws IOException {
+	public void buttonActionPerformed(AnalyseType type) throws IOException {
 		// Vérification s'il y a déjà un élément sur la fenêtre
 		if (window.getContentPane().getComponentCount() > 0) {
 			JLabel source = (JLabel) window.getContentPane().getComponent(0);

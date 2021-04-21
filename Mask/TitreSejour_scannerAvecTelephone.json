@@ -1,7 +1,7 @@
 {
   "Document": [
     {
-      "Nom": [179,217,421, 756],
+      "Nom": [176,218,420, 756],
       "Prénom": [232, 275, 420, 756],
       "Sexe": [325, 354, 420, 450],
       "Date de naissance" : [318, 357, 820, 1041],
@@ -9,7 +9,7 @@
       "Date d'expiration": [386, 423, 820, 1041],
       "card Number": [509, 546, 424, 818],
       "card type": [385,463,422,818],
-      "Numéro haut droit": [26,69,766,1041],
+      "Numéro haut droit": [26,69,768,1041],
       "Numéro haut gauche": [133,167,43,206],
       "Numéro bas droit": [604,640,855,1041]
     }
