@@ -20,7 +20,7 @@ public class ToolTest {
 	 * 
 	 * @author DERLON
 	 */
-	/* @Test
+	@Test
 	public void testReadFile() {
 		Boolean res = true;
 		int nbTextCarteNeerlandaise = 8; 
@@ -29,7 +29,7 @@ public class ToolTest {
 		List<Integer> prenom = Arrays.asList(287, 324, 384, 706);
 		List<Integer> nom = Arrays.asList(230, 269, 384, 706);
 		List<Integer> date = Arrays.asList(527, 560, 384, 706);
-	/*	Map<String, List<Integer>> mapFileTest = Map.of("Prénom", prenom,
+		Map<String, List<Integer>> mapFileTest = Map.of("Prénom", prenom,
                 "Nom", nom, 
                 "Date de naissance", date);
 		
@@ -61,7 +61,7 @@ public class ToolTest {
 		Assert.assertFalse(res);
 		
 	}
-	*/
+	
 
 	/**
 	 * Test de resize des images 
@@ -71,20 +71,18 @@ public class ToolTest {
 	@Test
 	public void testScale() {
 		// on récupère une image
-		String doc = "./uploads/carte-identite.jpg";
+		String doc = "./document/image/CNI-corinne_berthier.jpg";
 		try {
 			 // et on vérifie que la taille de l'image à bien été modifié et correspond à la taille demandé ( 1080 , 720 )
 			 BufferedImage myPicture = ImageIO.read(new File(doc));
 			 BufferedImage bufImage = Tool.scale(myPicture, 1080, 720);
-			 System.out.println(bufImage.getHeight());
-			 System.out.println(bufImage.getWidth());
 			 Assert.assertEquals(bufImage.getHeight(), 720);
 			 Assert.assertEquals(bufImage.getWidth(), 1080);
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}finally {
-		     System.out.println("traitement impossible");
+		     System.out.println("traitement de l'image fini");
 	    }
 	}
 	
