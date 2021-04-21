@@ -8,78 +8,86 @@ import org.opencv.imgproc.Imgproc;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
+
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.awt.Dimension;
 import java.awt.image.BufferedImage;
-import java.io.*;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 
-/**
- * Class Tool
- *
- * @author
- *
- */
 public class Tool {
+	static Dimension dimension = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
+	
+    private Tool() {}
 
-	private Tool() {
-	}
+    public static BufferedImage scale(BufferedImage src, int w, int h)
+    {
+        BufferedImage img =
+                new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        int x, y;
+        int ww = src.getWidth();
+        int hh = src.getHeight();
+        int[] ys = new int[h];
+        for (y = 0; y < h; y++)
+            ys[y] = y * hh / h;
+        for (x = 0; x < w; x++) {
+            int newX = x * ww / w;
+            for (y = 0; y < h; y++) {
+                int col = src.getRGB(newX, ys[y]);
+                img.setRGB(x, y, col);
+            }
+        }
+        return img;
+    }
 
-	/**
-	 * Redimensionner l'image
-	 *
-	 * @param src : l'image à redimensionner
-	 * @param w   : la largeur
-	 * @param h   : la hauteur
-	 * @return l'image redimensionnée
-	 */
-	public static BufferedImage scale(BufferedImage src, int w, int h) {
-		BufferedImage img = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
-		int x, y;
-		int ww = src.getWidth();
-		int hh = src.getHeight();
-		int[] ys = new int[h];
-		for (y = 0; y < h; y++)
-			ys[y] = y * hh / h;
-		for (x = 0; x < w; x++) {
-			int newX = x * ww / w;
-			for (y = 0; y < h; y++) {
-				int col = src.getRGB(newX, ys[y]);
-				img.setRGB(x, y, col);
-			}
-		}
-		return img;
-	}
+    static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
+        BufferedImage bufImage = scale(matToBufferedImage(mask), 1080, 720);
+        frame.setIcon(new ImageIcon(bufImage));
+        frame.setName("Image");
+        frame.addMouseListener(new MouseListener() {
 
-	/**
-	 * fonction permettant de reccupérer un Jlabel à partir d'un mask de document
-	 * d'identité
-	 *
-	 * @param frame Jlable iamge
-	 * @param mask
-	 * @return Jlabel
-	 * @throws IOException
-	 */
-	static JLabel getJLabel(JLabel frame, Mat mask) throws IOException {
-		BufferedImage bufImage = scale(matToBufferedImage(mask), 1080, 720);
-		frame.setIcon(new ImageIcon(bufImage));
-		frame.setName("Image");
-		return frame;
-	}
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                int x=e.getX();
+                int y=e.getY();
+                System.out.println("x = "+x+", y = "+y);
+            }
 
-	/**
-	 * fonction permettant de convertir une matrice en buffer image
-	 *
-	 * @param matrix matrice à convertir
-	 * @return buffer image
-	 * @throws IOException
-	 */
-	static BufferedImage matToBufferedImage(Mat matrix) throws IOException {
-		MatOfByte mob = new MatOfByte();
-		Imgcodecs.imencode(".bmp", matrix, mob);
-		return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
-	}
+            @Override
+            public void mousePressed(MouseEvent e) {
+                // TODO Auto-generated method stub
+
+            }
+
+            @Override
+            public void mouseReleased(MouseEvent e) {
+                // TODO Auto-generated method stub
+
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                // TODO Auto-generated method stub
+
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                // TODO Auto-generated method stub
+
+            }
+
+        });
+        return frame;
+    }
+    
+    static BufferedImage matToBufferedImage(Mat matrix)throws IOException {
+        MatOfByte mob=new MatOfByte();
+        Imgcodecs.imencode(".bmp", matrix, mob);
+        return ImageIO.read(new ByteArrayInputStream(mob.toArray()));
+    }
 
 	/**
 	 * fonction permettant de convertire un buffer image en matrice

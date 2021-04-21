@@ -7,10 +7,12 @@ import org.opencv.imgcodecs.Imgcodecs;
 import org.opencv.imgproc.Imgproc;
 import org.opencv.objdetect.CascadeClassifier;
 
+import com.passport.application.appjava.Tool;
 import com.utilities.*;
 
 import java.awt.*;
 import java.io.File;
+import java.util.ArrayList;
 
 public class FranceIdentityDetection extends Detection {
 
@@ -20,6 +22,14 @@ public class FranceIdentityDetection extends Detection {
 
 	public FranceIdentityDetection(File file) {
 		super(file);
+		minDegGuilloches = 140;
+		maxDegGuilloches = 300;
+		minSatGuilloches = 5;
+		minBrightnessGuilloches = 20;
+		maxCouleurVisage = 0.3;
+		minCouleurGuilloches = 0.07;
+		maxCouleurGuilloches = 0.4;
+		cardType = "Carte d'identité française";
 	}
 
 	@Override
@@ -45,7 +55,7 @@ public class FranceIdentityDetection extends Detection {
 			// Coin inférieur droit du visage.
 			int endX = 0;
 			int endY = 0;
-			
+
 			int size = 0;
 
 			// Récupère le plus grand visage détecté par la cascade de Haar.
