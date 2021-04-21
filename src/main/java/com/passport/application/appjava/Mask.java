@@ -18,7 +18,6 @@ import java.util.Map;
 
 /**
  * Classe Masque
- *
  * @author
  *
  */
@@ -247,7 +246,6 @@ public class Mask {
 
 		// Parcours la liste de matrice en entrée
 		for (Mat mat : listMat) {
-
 			// Conversion des matrices en image puis en Bufferedimage
 			Imgcodecs.imencode(".jpg", mat, mob);
 			byte[] ba = mob.toArray();
