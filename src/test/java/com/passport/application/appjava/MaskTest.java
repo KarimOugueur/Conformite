@@ -42,7 +42,7 @@ public class MaskTest {
 
     @Test
     public void testCreateMask() throws Exception {
-        Image testImage = ImageIO.read(new File("document\\image\\dutch_card.jpg"));
+        Image testImage = ImageIO.read(new File("document\\image\\dutch_card_for_test.jpg"));
         BufferedImage biImage = (BufferedImage) testImage;
         Mat matImage = Tool.bufferedImageToMat(biImage);
         Mat mask = createMask(matImage, listCoordonate);
@@ -52,14 +52,21 @@ public class MaskTest {
         // Compare la taille du masque obtenu et du masque attendu
         Assert.assertTrue(mask.width()==maskAttendu.width() && mask.height()==maskAttendu.height());
 
-        //TODO vérifier si les rectangles sont bien appliqués sur le masque
-        // = vérifier que les points aux coordonnées stockées dans listCoordonate sont de couleurs différentes du reste du masque
+        // Vérifie que les points du masque sont bien sont bien de couleur différentes du reste du masque
+        for (Map.Entry m : listCoordonate.entrySet()) {
+            List<Integer> values = (List<Integer>) m.getValue();
+            double[] grayscale1 = mask.get(values.get(0), values.get(2));
+            double[] grayscale2 = mask.get(values.get(1), values.get(3));
+            // test valide si la valeur du premier pixel et du dernier pixel correspondant
+            // au cadre d'un champs sont de couleur différentes du reste du masque (valeur du pixel != 0.0)
+            Assert.assertTrue(grayscale1[0]>0.0 && grayscale2[0]>0.0);
+        }
     }
 
 
     @Test
     public void testGetSub() throws Exception{
-        Image testImage = ImageIO.read(new File("document\\image\\dutch_card.jpg"));
+        Image testImage = ImageIO.read(new File("document\\image\\dutch_card_for_test.jpg"));
         BufferedImage biImage = (BufferedImage) testImage;
         Mat matImage = Tool.bufferedImageToMat(biImage);
         Mat mask = createMask(matImage, listCoordonate);
