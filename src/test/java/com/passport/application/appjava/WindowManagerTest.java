@@ -133,7 +133,7 @@ public class WindowManagerTest {
 	/**
 	 * Test Ouverture du document (un document non autorisé)
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testOpenDocumentNonAutorise() {
