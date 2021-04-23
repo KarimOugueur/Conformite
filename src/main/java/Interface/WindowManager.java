@@ -86,7 +86,6 @@ public class WindowManager implements ActionListener {
 	 */
 	@Override
 	public void actionPerformed(ActionEvent evt) {
-		System.out.println(evt);
 		try {
 			JMenuItem j = (JMenuItem) evt.getSource();
 			String command = j.getName();
@@ -116,10 +115,6 @@ public class WindowManager implements ActionListener {
 		// Cas fermeture de la fenêtre
 		case "Close":
 			closeWindow();
-			break;
-		// Cas analyse complète
-		case "COMPLETE":
-			an.buttonActionPerformed(AnalyseType.COMPLETE);
 			break;
 		// Cas analyse masque
 		case "MASK":

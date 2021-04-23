@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Classe Masque
+ * Classe Masque qui vérfie l'alignement et le décalage
  * @author
  *
  */
@@ -146,7 +146,11 @@ public class Mask {
 		return Tool.readJsonFile(document);
 	}
 
-	// Dessine le masque sur l'image
+	/**
+	 * Dessine le masque sur l'image
+	 * @param image : image à dessiner
+	 * @return l'image du masque
+	 */
 	public static Mat createMask(Mat image) {
 		// Création d'une matrice tampon ayant les dimensions de l'image
 		Mat dst = new Mat(image.rows(), image.cols(), CvType.CV_8UC1);
@@ -178,8 +182,12 @@ public class Mask {
 		return cropped;
 	}
 
+
 	/**
-	 * fonction createMask utilisée pour les tests
+	 * Fonction createMask utilisée pour les tests
+	 * @param image : matrice de l'image
+	 * @param listeCoord : liste des coordonnées  du masque
+	 * @return une matrice de l'image
 	 */
 	public static Mat createMask(Mat image, Map<String, List<Integer>> listeCoord) {
 		// Création d'une matrice tampon ayant les dimensions de l'image
@@ -243,8 +251,12 @@ public class Mask {
 		return image;
 	}
 
-	// Fonction permettant de retourner une liste de matrice correspondant à chaque
-	// champs défini dans le masque depuis la liste des coordonnées
+	/**
+	 *  Fonction permettant de retourner une liste de matrice correspondant à chaque
+	 *  champs défini dans le masque depuis la liste des coordonnées
+	 * @param src : matrice source
+	 * @return une liste de matrice des champs
+	 */
 	public static ArrayList<Mat> getSub(Mat src) {
 
 		// Création d'une liste de matrice
@@ -263,6 +275,12 @@ public class Mask {
 		return subMats;
 	}
 
+	/**
+	 *  Même fonction pour les tests
+	 *  champs défini dans le masque depuis la liste des coordonnées
+	 * @param src : matrice source
+	 * @return une liste de matrice des champs
+	 */
 	public static ArrayList<Mat> getSub(Mat src, Map<String, List<Integer>> listeCoord) {
 
 		// Création d'une liste de matrice
@@ -287,7 +305,7 @@ public class Mask {
 	 * @param listMat : liste des matrices à convertir
 	 * @return liste de bufferImgade ( chaque bufferedImage correspond à une
 	 *         matrice)
-	 * @throws Exception
+	 * @throws Exception : 
 	 */
 	public static ArrayList<Buffobj> matToBuff(ArrayList<Mat> listMat) {
 
@@ -323,7 +341,7 @@ public class Mask {
 	 *
 	 * @param listeBuffobj : liste buffer d'images ( chaque beffer correspond à un
 	 *                     champ)
-	 * @return
+	 * @return 
 	 */
 	public static ArrayList<Buffobj> alignement(ArrayList<Buffobj> listeBuffobj) {
 

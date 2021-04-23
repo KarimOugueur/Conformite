@@ -15,18 +15,29 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Classe Analyse pour lancer la bonne analyse
+ * @author 
+ *
+ */
 public class Analyse implements ActionListener {
 	private final JFrame window;
 
 	private String path = "";
 
+	/**
+	 * Constructeur d'analyse
+	 * @param window : fenêtre
+	 */
 	public Analyse(JFrame window) {
 		this.window = window;
 
 	}
 
 	/**
-	 * Quand on appuye sur un bouton du menu
+	 * Fonction quand on appuye sur un bouton du menu
+	 * 
+	 * @param evt : évènement source
 	 */
 	@Override
 	public void actionPerformed(ActionEvent evt) {

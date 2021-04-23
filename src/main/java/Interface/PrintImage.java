@@ -19,7 +19,7 @@ import java.util.logging.Logger;
 
 /**
  * Classe PrintImage pour l'affichage d'une image
- * @author Jouvin
+ * @author 
  *
  */
 public class PrintImage {
