@@ -12,7 +12,7 @@ import Interface.WindowManager;
 /**
  * Classe de tests unitaires WindowManager
  * 
- * @author JOUVIN
+ * @author 
  *
  */
 public class WindowManagerTest {
@@ -22,7 +22,7 @@ public class WindowManagerTest {
 	/**
 	 * Test du constructeur Window
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testConstructor1() {
@@ -34,7 +34,7 @@ public class WindowManagerTest {
 	/**
 	 * Test du constructeur Window avec un paramètre JFrame
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testConstructor2() {
@@ -54,7 +54,7 @@ public class WindowManagerTest {
 	/**
 	 * Test de vérification d'ajout de filtres
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testAddFilter() {
@@ -69,7 +69,7 @@ public class WindowManagerTest {
 	/**
 	 * Test Getter d'analyse
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testGetAnalyse() {
@@ -83,7 +83,7 @@ public class WindowManagerTest {
 	/**
 	 * Test Getter Window
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testGetWindow() {
@@ -95,7 +95,7 @@ public class WindowManagerTest {
 	/**
 	 * Test Getter liste de filtres
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testGetListeFiltres() {
@@ -115,7 +115,7 @@ public class WindowManagerTest {
 	/**
 	 * Test Ouverture du document (en l'occurence ouvrir le document dutch_card)
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testOpenDocument() {
@@ -147,7 +147,7 @@ public class WindowManagerTest {
 	/**
 	 * Test fermeture de la fenêtre
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testCloseWindow() {
@@ -159,7 +159,7 @@ public class WindowManagerTest {
 	/**
 	 * Test affichage d'un document
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testDisplayDoc() {
@@ -173,7 +173,7 @@ public class WindowManagerTest {
 	/**
 	 * Test affichage d'un document quand il ya déjà un document présent
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testDisplayDoc2() {

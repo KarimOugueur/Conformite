@@ -10,7 +10,7 @@ import Interface.FileTypeFilter;
 
 /**
  * Classe de tests unitaires FileTypeFilter
- * @author JOUVIN
+ * @author 
  *
  */
 public class FileTypeFilterTest {
@@ -27,7 +27,7 @@ public class FileTypeFilterTest {
 	/**
 	 * Vérification de l'initialisation des attributs
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testConstructor() {
@@ -38,7 +38,7 @@ public class FileTypeFilterTest {
 	/**
 	 * Vérification du getter Description
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testGetDescription() {
@@ -48,7 +48,7 @@ public class FileTypeFilterTest {
 	/**
 	 * Vérification du getter Extension
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testGetExtension() {
@@ -68,7 +68,7 @@ public class FileTypeFilterTest {
 	/**
 	 * Vérification de accept avec une mauvaise extension
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testAccept2() {
@@ -78,7 +78,7 @@ public class FileTypeFilterTest {
 	/**
 	 * Vérification de accept sans extension
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testAccept3() {

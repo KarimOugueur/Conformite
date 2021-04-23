@@ -8,7 +8,7 @@ import org.junit.Test;
 /**
  * Classe de tests unitaires Buffobj
  * 
- * @author JOUVIN
+ * @author 
  *
  */
 public class BuffObjTest {
@@ -18,7 +18,7 @@ public class BuffObjTest {
 	/**
 	 * Premier test du constructeur avec la bufferedImage et l'angle
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testConstructor1() {
@@ -45,7 +45,7 @@ public class BuffObjTest {
 	/**
 	 * Troisième test du constructeur avec la bufferedImage
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testConstructor3() {
@@ -56,7 +56,7 @@ public class BuffObjTest {
 	/**
 	 * Premier test du constructeur avec la bufferedImage
 	 * 
-	 * @author JOUVIN
+	 * @author 
 	 */
 	@Test
 	public void testToString() {

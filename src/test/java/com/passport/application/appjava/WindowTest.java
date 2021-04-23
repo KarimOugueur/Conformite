@@ -44,7 +44,7 @@ public class WindowTest {
 	/**
 	 * Test du menu
 	 * 
-	 * @author JOUVINs
+	 * @author 
 	 */
 	@Test 
 	public void testInitialisationMenu() {
