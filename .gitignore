@@ -46,7 +46,8 @@ nbactions.xml
 nb-configuration.xml
 
 .vscode
-
+.idea
+/idea 
 
 # OS
 .DS_Store
